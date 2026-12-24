@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>lars marcel braun 라스</title>
 
+    <!-- NEW: what Google and link previews (WhatsApp, iMessage, Slack, email) show -->
+    <meta name="description" content="Lars Marcel Braun – stage director working across opera, theatre and the visual arts. Based between Berlin and Switzerland.">
+    <meta property="og:title" content="lars marcel braun – stage director">
+    <meta property="og:description" content="Opera, theatre and the visual arts. Berlin / Switzerland.">
+    <meta property="og:image" content="https://www.larsmarcelbraun.com/websitepics/R1-02008-0007.JPG">
+    <meta property="og:url" content="https://www.larsmarcelbraun.com">
+    <meta property="og:type" content="website">
+
 <style>
 * {
     margin: 0;
@@ -57,9 +65,12 @@ body {
 }
 
 .nav-item:hover,
-.nav-item.active {
+.nav-item.active,
+.nav-item:focus-visible {
     text-decoration: underline;
+    outline: none;
 }
+
 
 .content-area {
     margin-left: 250px;
@@ -243,6 +254,93 @@ iframe {
 }
 
 
+/* NEW: BIO PHOTO SERIES
+   Several portraits stacked, each with its own small credit line,
+   so photos by different photographers can sit side by side. */
+
+.bio-gallery {
+    gap: 40px;
+}
+
+.bio-photo {
+    margin: 0;
+}
+
+.bio-photo .content-image.portrait {
+    width: 100%;
+    max-height: 85vh;
+}
+
+.bio-photo figcaption {
+    font-style: italic;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+
+/* NEW: UPCOMING */
+
+.upcoming-list {
+    list-style: none;
+    max-width: 600px;
+    line-height: 1.3;
+    white-space: normal;
+}
+
+.upcoming-list span {
+    display: block;
+}
+
+.upcoming-list li {
+    margin-bottom: 28px;
+}
+
+.upcoming-date {
+    display: block;
+}
+
+.upcoming-title {
+    font-style: italic;
+}
+
+.upcoming-empty {
+    display: none;
+}
+
+
+/* NEW: HOVER PREVIEW
+   Hovering a project name fades in its first photo over the content area. */
+
+.hover-preview {
+    position: fixed;
+    top: 0;
+    left: 250px;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 500;
+}
+
+.hover-preview.visible {
+    opacity: 1;
+}
+
+.hover-preview img {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: 80vh;
+    object-fit: contain;
+}
+
+
 /* IDLE / OPENING IMAGE */
 
 .idle-gallery {
@@ -312,6 +410,10 @@ iframe {
     }
 
     .desktop-nav-gap {
+        display: none;
+    }
+
+    .hover-preview {
         display: none;
     }
 
@@ -504,7 +606,7 @@ iframe {
        BIO
 
        Text occupies the first lower-half frame.
-       Portrait occupies the second lower-half frame.
+       Each portrait then gets its own lower-half frame.
        ===================================================== */
 
     #lars-marcel-braun {
@@ -530,15 +632,21 @@ iframe {
         line-height: 1.3;
     }
 
+    /* CHANGED: gallery now grows with the number of photos */
     #lars-marcel-braun > .image-gallery {
         display: block;
         width: 100%;
         max-width: none;
-        height: 100%;
-        min-height: 100%;
+        height: auto;
         margin: 0;
         padding: 0;
-        overflow: hidden;
+    }
+
+    #lars-marcel-braun .bio-photo {
+        position: relative;
+        width: 100%;
+        height: 50vh;
+        height: 50dvh;
     }
 
     #lars-marcel-braun .content-image.portrait {
@@ -556,12 +664,20 @@ iframe {
         box-shadow: none;
     }
 
-    #lars-marcel-braun .credits {
-        display: none;
+    /* small credit in the corner of each photo */
+    #lars-marcel-braun .bio-photo figcaption {
+        position: absolute;
+        right: 8px;
+        bottom: 6px;
+        margin: 0;
+        font-size: 10px;
+        background: rgba(255,255,255,0.7);
+        padding: 1px 4px;
     }
 
-    /* EMAIL / INSTAGRAM */
+    /* UPCOMING / EMAIL / INSTAGRAM */
 
+    #upcoming,
     #email,
     #instagram {
         width: 100%;
@@ -569,6 +685,7 @@ iframe {
         overflow-y: auto;
     }
 
+    #upcoming .content-text,
     #email .content-text,
     #instagram .content-text {
         width: 100%;
@@ -590,6 +707,8 @@ iframe {
 <ul class="nav-list">
 
 <li class="nav-item" data-target="lars-marcel-braun">lars marcel braun ✧.*</li>
+<!-- NEW -->
+<li class="nav-item" data-target="upcoming">upcoming</li>
 <li class="nav-item" data-target="nachhall">nachhall</li>
 <li class="nav-item" data-target="il-barbiere">il barbiere di siviglia</li>
 <li class="nav-item" data-target="das-schlaue-füchslein">das schlaue füchslein</li>
@@ -608,6 +727,10 @@ iframe {
 
 <main class="content-area">
 
+<div class="hover-preview" id="hover-preview" aria-hidden="true">
+    <img id="hover-preview-image" alt="">
+</div>
+
 <div class="idle-gallery" id="idle-gallery" aria-hidden="true">
     <img id="idle-image" src="./websitepics/MS100215.jpg" alt="">
 </div>
@@ -622,6 +745,8 @@ iframe {
 
 <p>Since making his directorial debut with the Austrian premiere of Oscar Strasnoy’s <em>Geschichte</em> at Oper Graz in 2023, Braun has directed productions at the Semperoper Dresden (<em>humanoid</em>), Oper Köln (<em>Tancredi, Co-Regie</em>), Oldenburgisches Staatstheater (<em>Il barbiere di Siviglia</em>), and Landestheater Detmold / Theater Winterthur (<em>Das schlaue Füchslein</em>), among others. In 2025, he directed the world premiere of <em>Nachhall</em> at ORF musikprotokoll as part of <em>steirischer herbst</em> in Graz. His productions have been praised by <em>nmz</em> for their detailed, character-driven direction, by <em>NWZ</em> for their dynamic theatricality, and by <em>Opernwelt</em> for their sensitivity to the score and its dramatic possibilities. <em>Das Opernglas</em> described his production of <em>Das schlaue Füchslein</em> as having “won the hearts of the audience by storm.”</p>
 
+<p>Braun also stages concert and gala formats. In 2024 he directed the <em>Opera Gala Rebuild Ukraine</em> at the Konzerthaus Berlin with the Deutsches Symphonie-Orchester Berlin, featuring Pretty Yende, Elsa Dreisig, and Stephen Costello among others. The evening raised more than one million euros for Ukrainian children affected by the war.</p>
+
 <p>Having studied cello from an early age, Braun went on to study physics, musicology, and Slavic literature in Zurich. While supporting his studies through various jobs in hospitality, he eventually found his way to the Opernhaus Zürich as an extra, where he discovered his passion for theatre and began pursuing directing. Following his first internships and assistant directing positions, he was invited by Barrie Kosky to join the Komische Oper Berlin, where he served as a staff director from 2014 to 2017.</p>
 
 <p>As an assistant and associate director, he has collaborated with artists including David Alden, Andreas Homoki, Eva-Maria Höckmayr, Jan Philipp Gloger, Kirill Serebrennikov, Ted Huffman, Benedict Andrews, Nanine Linning, and Christian Spuck. His work with these mentors has taken him to institutions including Det Kongelige Teater, Deutsche Oper Berlin, Deutsche Oper am Rhein, Opernhaus Zürich, the Norwegian National Opera, the Bregenzer Festspiele, the Ruhrtriennale, Chicago Symphony Hall, and Carnegie Hall.</p>
@@ -631,13 +756,82 @@ iframe {
 <p>Braun is a fellow of <em>Akademie Musiktheater heute</em> in the 2024–2026 Regie selection.</p>
 </div>
 
-<div class="image-gallery">
+<!-- CHANGED: several portraits, each with its own credit.
+     To add a photo: copy one <figure> block, change src, alt and the credit. -->
+<div class="image-gallery bio-gallery">
+
+<figure class="bio-photo">
 <img class="content-image portrait"
 src="./websitepics/R1-02008-0007.JPG"
-alt="Portrait of Lars Marcel Braun">
+alt="Portrait of Lars Marcel Braun"
+loading="lazy">
+<figcaption>*photo alex de brabant*</figcaption>
+</figure>
+
+<figure class="bio-photo">
+<img class="content-image portrait"
+src="./websitepics/portrait-02.jpg"
+alt="Lars Marcel Braun in rehearsal"
+loading="lazy">
+<figcaption>*photo NAME*</figcaption>
+</figure>
+
+<figure class="bio-photo">
+<img class="content-image portrait"
+src="./websitepics/portrait-03.jpg"
+alt="Lars Marcel Braun"
+loading="lazy">
+<figcaption>*photo NAME*</figcaption>
+</figure>
+
 </div>
 
-<div class="credits">*photo copyright alex de brabant*</div>
+</div>
+
+
+<!-- NEW: UPCOMING
+     Each show hides itself automatically the day after its data-until date,
+     so the list never shows anything out of date.
+     To add a show: copy one <li> block. -->
+
+<div class="content-section" id="upcoming">
+
+<div class="content-text">
+<ul class="upcoming-list">
+
+<li data-until="2027-06-26">
+<span class="upcoming-title">Rienzi</span>
+<span>Semperoper Dresden</span>
+<span>Regiemitarbeit (Eva-Maria Höckmayr)</span>
+<span>Premiere 26. June 2027</span>
+</li>
+
+<li data-until="2027-06-27">
+<span>TBA</span>
+<span>TBA</span>
+<span>Premiere 27. June 2027</span>
+</li>
+
+<li data-until="2027-09-26">
+<span>TBA</span>
+<span>TBA</span>
+<span>Premiere 26. September 2027</span>
+</li>
+
+<li data-until="2028-01-22">
+<span>TBA</span>
+<span>TBA</span>
+<span>Premiere 22. January 2028</span>
+</li>
+
+<li>
+<span>TBA</span>
+</li>
+
+</ul>
+
+<p class="upcoming-empty" style="white-space:normal">new projects will be announced soon.</p>
+</div>
 
 </div>
 
@@ -664,23 +858,26 @@ the project is supported by the korea cultural center’s K_on_temporary initiat
 
 <div class="image-gallery with-sticky-text">
 
-<img class="content-image" src="./websitepics/MS100215.jpg">
-<img class="content-image" src="./websitepics/MS100220.jpg">
-<img class="content-image" src="./websitepics/MS100251.jpg">
-<img class="content-image" src="./websitepics/Screenshot 2025-10-10 at 19.06.30.png">
-<img class="content-image" src="./websitepics/MS100266.jpg">
-<img class="content-image" src="./websitepics/MS100288.jpg">
-<img class="content-image" src="./websitepics/MS100303.jpg">
-<img class="content-image" src="./websitepics/Screenshot 2025-10-10 at 19.06.36.png">
-<img class="content-image" src="./websitepics/MS100318.jpg">
-<img class="content-image" src="./websitepics/MS100330.jpg">
-<img class="content-image" src="./websitepics/MS100358.jpg">
+<img class="content-image" src="./websitepics/MS100215.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
+<img class="content-image" src="./websitepics/MS100220.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
+<img class="content-image" src="./websitepics/MS100251.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
+<img class="content-image" src="./websitepics/Screenshot 2025-10-10 at 19.06.30.png" alt="nachhall, press" loading="lazy">
+<img class="content-image" src="./websitepics/MS100266.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
+<img class="content-image" src="./websitepics/MS100288.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
+<img class="content-image" src="./websitepics/MS100303.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
+<img class="content-image" src="./websitepics/Screenshot 2025-10-10 at 19.06.36.png" alt="nachhall, press" loading="lazy">
+<img class="content-image" src="./websitepics/MS100318.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
+<img class="content-image" src="./websitepics/MS100330.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
+<img class="content-image" src="./websitepics/MS100358.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
 
+<!-- FIXED: vimeo.com/ID pages refuse to load inside an iframe; the player URL embeds -->
 <iframe
 class="content-image"
-src="https://vimeo.com/1119743627?fl=pl&fe=sh"
+src="https://player.vimeo.com/video/1119743627"
 frameborder="0"
-allowfullscreen>
+allow="fullscreen; picture-in-picture"
+allowfullscreen
+loading="lazy">
 </iframe>
 
 </div>
@@ -716,22 +913,23 @@ w/ sofia savenko, dominika škrabalova, jongwoo hong, gerrit illenberger, johann
 
 <div class="image-gallery with-sticky-text">
 
-<img class="content-image" src="./websitepics/humanoid_ohp_02256_FotoSebastianHoppe.jpg">
-<img class="content-image" src="./websitepics/humanoid_khp_00934_FotoSebastianHoppe.jpg">
-<img class="content-image" src="./websitepics/humanoid_ohp_03426_FotoSebastianHoppe.jpg">
-<img class="content-image" src="./websitepics/Screenshot 2025-09-08 at 08.43.20.png">
-<img class="content-image" src="./websitepics/humanoid_ohp_05036_FotoSebastianHoppe.jpg">
-<img class="content-image" src="./websitepics/humanoid_ohp_05263_FotoSebastianHoppe.jpg">
-<img class="content-image" src="./websitepics/Screenshot 2025-09-08 at 08.43.25.png">
-<img class="content-image" src="./websitepics/humanoid_khp_00478_FotoSebastianHoppe.jpg">
-<img class="content-image" src="./websitepics/humanoid_ohp_04242_FotoSebastianHoppe.jpg">
-<img class="content-image" src="./websitepics/humanoid_ohp_04631_FotoSebastianHoppe.jpg">
+<img class="content-image" src="./websitepics/humanoid_ohp_02256_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
+<img class="content-image" src="./websitepics/humanoid_khp_00934_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
+<img class="content-image" src="./websitepics/humanoid_ohp_03426_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
+<img class="content-image" src="./websitepics/Screenshot 2025-09-08 at 08.43.20.png" alt="humanoid, press" loading="lazy">
+<img class="content-image" src="./websitepics/humanoid_ohp_05036_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
+<img class="content-image" src="./websitepics/humanoid_ohp_05263_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
+<img class="content-image" src="./websitepics/Screenshot 2025-09-08 at 08.43.25.png" alt="humanoid, press" loading="lazy">
+<img class="content-image" src="./websitepics/humanoid_khp_00478_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
+<img class="content-image" src="./websitepics/humanoid_ohp_04242_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
+<img class="content-image" src="./websitepics/humanoid_ohp_04631_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
 
 <iframe
 class="content-image"
 src="https://www.youtube.com/embed/HPpQgKOiwak?si=bCGk0XFLG5mZTA5k"
 frameborder="0"
-allowfullscreen>
+allowfullscreen
+loading="lazy">
 </iframe>
 
 </div>
@@ -754,7 +952,7 @@ operetta a capella by oscar strasnoy, based on fragments from witold gombrowicz 
 oper graz
 premiere 25.4.23
 director: lars marcel braun
-set & costumes: victor labarthe d'arnoux
+set &amp; costumes: victor labarthe d'arnoux
 lights: daniel weiss
 dramaturgy: dorothee harpain
 w/ ana caseiro, ellen rose kelly, felix heuser, johannes wieners, valentino blasina, harald hieronymus hein
@@ -765,15 +963,15 @@ w/ ana caseiro, ellen rose kelly, felix heuser, johannes wieners, valentino blas
 
 <div class="image-gallery with-sticky-text">
 
-<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_005.jpg">
-<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_029.jpg">
-<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_034.jpg">
-<img class="content-image" src="./websitepics/Screenshot 2025-09-08 at 08.54.13.png">
-<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_023.jpg">
-<img class="content-image" src="./websitepics/Screenshot 2025-09-08 at 08.54.17.png">
-<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_025.jpg">
-<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_012.jpg">
-<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_027.jpg">
+<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_005.jpg" alt="Geschichte, Oper Graz" loading="lazy">
+<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_029.jpg" alt="Geschichte, Oper Graz" loading="lazy">
+<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_034.jpg" alt="Geschichte, Oper Graz" loading="lazy">
+<img class="content-image" src="./websitepics/Screenshot 2025-09-08 at 08.54.13.png" alt="Geschichte, press" loading="lazy">
+<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_023.jpg" alt="Geschichte, Oper Graz" loading="lazy">
+<img class="content-image" src="./websitepics/Screenshot 2025-09-08 at 08.54.17.png" alt="Geschichte, press" loading="lazy">
+<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_025.jpg" alt="Geschichte, Oper Graz" loading="lazy">
+<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_012.jpg" alt="Geschichte, Oper Graz" loading="lazy">
+<img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_027.jpg" alt="Geschichte, Oper Graz" loading="lazy">
 
 </div>
 
@@ -807,11 +1005,11 @@ w/ hila baggio, cathrin lange, solgerd isalv, ingrid katzengruber, andres agudel
 
 <div class="image-gallery with-sticky-text">
 
-<img class="content-image" src="./websitepics/traviata1.jpg">
-<img class="content-image" src="./websitepics/traviata2.jpg">
-<img class="content-image" src="./websitepics/traviata3.jpg">
-<img class="content-image" src="./websitepics/traviata4.jpg">
-<img class="content-image" src="./websitepics/traviata5.jpg">
+<img class="content-image" src="./websitepics/traviata1.jpg" alt="La traviata, Staatstheater Darmstadt" loading="lazy">
+<img class="content-image" src="./websitepics/traviata2.jpg" alt="La traviata, Staatstheater Darmstadt" loading="lazy">
+<img class="content-image" src="./websitepics/traviata3.jpg" alt="La traviata, Staatstheater Darmstadt" loading="lazy">
+<img class="content-image" src="./websitepics/traviata4.jpg" alt="La traviata, Staatstheater Darmstadt" loading="lazy">
+<img class="content-image" src="./websitepics/traviata5.jpg" alt="La traviata, Staatstheater Darmstadt" loading="lazy">
 
 </div>
 
@@ -842,11 +1040,11 @@ w/ far too many drag performers to all name, patrick mason, dancers of ndt, etc.
 
 <div class="image-gallery with-sticky-text">
 
-<img class="content-image" src="./websitepics/IMG_9403.jpg">
-<img class="content-image" src="./websitepics/kyle_performance_2.webp">
-<img class="content-image" src="./websitepics/IMG_9419.jpg">
-<img class="content-image" src="./websitepics/cassandre_performance_2.webp">
-<img class="content-image" src="./websitepics/NDT_performance_2.webp">
+<img class="content-image" src="./websitepics/IMG_9403.jpg" alt="you are not what you say i am, Milkshake Festival 2019" loading="lazy">
+<img class="content-image" src="./websitepics/kyle_performance_2.webp" alt="you are not what you say i am, Milkshake Festival 2019" loading="lazy">
+<img class="content-image" src="./websitepics/IMG_9419.jpg" alt="you are not what you say i am, Milkshake Festival 2019" loading="lazy">
+<img class="content-image" src="./websitepics/cassandre_performance_2.webp" alt="you are not what you say i am, Milkshake Festival 2019" loading="lazy">
+<img class="content-image" src="./websitepics/NDT_performance_2.webp" alt="you are not what you say i am, Milkshake Festival 2019" loading="lazy">
 
 </div>
 
@@ -874,11 +1072,11 @@ w/ all drag performers in attendance and guests of the festival</div>
 
 <div class="image-gallery with-sticky-text">
 
-<img class="content-image" src="./websitepics/milkshake-12.webp">
-<img class="content-image" src="./websitepics/milkshake-14.webp">
-<img class="content-image" src="./websitepics/milkshake-16.webp">
-<img class="content-image" src="./websitepics/milkshake-18.webp">
-<img class="content-image" src="./websitepics/milkshake-5.webp">
+<img class="content-image" src="./websitepics/milkshake-12.webp" alt="slagroom, Milkshake Festival 2018" loading="lazy">
+<img class="content-image" src="./websitepics/milkshake-14.webp" alt="slagroom, Milkshake Festival 2018" loading="lazy">
+<img class="content-image" src="./websitepics/milkshake-16.webp" alt="slagroom, Milkshake Festival 2018" loading="lazy">
+<img class="content-image" src="./websitepics/milkshake-18.webp" alt="slagroom, Milkshake Festival 2018" loading="lazy">
+<img class="content-image" src="./websitepics/milkshake-5.webp" alt="slagroom, Milkshake Festival 2018" loading="lazy">
 
 </div>
 
@@ -903,7 +1101,7 @@ premiere 5.12.25
 director: lars marcel braun
 conductor: claudio novati
 (based on a concept by geertje boeden)
-set & costumes: beata kornatowska
+set &amp; costumes: beata kornatowska
 lights: udo groll
 dramaturgy: emilia ebert
 chorleitung: francesco damiani
@@ -915,13 +1113,13 @@ Detmolder Schloss Spatzen</div>
 
 <div class="image-gallery with-sticky-text">
 
-<img class="content-image" src="./websitepics/DasSchlauFuchs_HP2_FotoJQ_001.jpg">
-<img class="content-image" src="./websitepics/DasSchlauFuchs_FotoJQ_209.jpg">
-<img class="content-image" src="./websitepics/fuechslein-reviews-01.png">
-<img class="content-image" src="./websitepics/DasSchlauFuchs_HP2_FotoJQ_226.jpg">
-<img class="content-image" src="./websitepics/DasSchlauFuchs_HP2_FotoJQ_182.jpg">
-<img class="content-image" src="./websitepics/fuechslein-reviews-02.png">
-<img class="content-image" src="./websitepics/DasSchlauFuchs_FotoJQ_283.jpg">
+<img class="content-image" src="./websitepics/DasSchlauFuchs_HP2_FotoJQ_001.jpg" alt="Das schlaue Füchslein, Landestheater Detmold" loading="lazy">
+<img class="content-image" src="./websitepics/DasSchlauFuchs_FotoJQ_209.jpg" alt="Das schlaue Füchslein, Landestheater Detmold" loading="lazy">
+<img class="content-image" src="./websitepics/fuechslein-reviews-01.png" alt="Das schlaue Füchslein, press" loading="lazy">
+<img class="content-image" src="./websitepics/DasSchlauFuchs_HP2_FotoJQ_226.jpg" alt="Das schlaue Füchslein, Landestheater Detmold" loading="lazy">
+<img class="content-image" src="./websitepics/DasSchlauFuchs_HP2_FotoJQ_182.jpg" alt="Das schlaue Füchslein, Landestheater Detmold" loading="lazy">
+<img class="content-image" src="./websitepics/fuechslein-reviews-02.png" alt="Das schlaue Füchslein, press" loading="lazy">
+<img class="content-image" src="./websitepics/DasSchlauFuchs_FotoJQ_283.jpg" alt="Das schlaue Füchslein, Landestheater Detmold" loading="lazy">
 
 </div>
 
@@ -954,18 +1152,18 @@ w/ aksel daveyan, penelope kendros, chanhee cho, leilei xie, seungweon lee, arth
 
 <div class="image-gallery with-sticky-text">
 
-<img class="content-image" src="./websitepics/DSC03137.jpg">
-<img class="content-image" src="./websitepics/DSC02645.jpg">
-<img class="content-image" src="./websitepics/DSC02706.jpg">
-<img class="content-image" src="./websitepics/barbiere-review-nwz.png">
-<img class="content-image" src="./websitepics/DSC02765.jpg">
-<img class="content-image" src="./websitepics/DSC02790.jpg">
-<img class="content-image" src="./websitepics/DSC02873.jpg">
-<img class="content-image" src="./websitepics/DSC03249.jpg">
-<img class="content-image" src="./websitepics/barbiere-review-nmz.png">
-<img class="content-image" src="./websitepics/DSC03254.jpg">
-<img class="content-image" src="./websitepics/DSC03324.jpg">
-<img class="content-image" src="./websitepics/DSC03410.jpg">
+<img class="content-image" src="./websitepics/DSC03137.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
+<img class="content-image" src="./websitepics/DSC02645.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
+<img class="content-image" src="./websitepics/DSC02706.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
+<img class="content-image" src="./websitepics/barbiere-review-nwz.png" alt="Il barbiere di Siviglia, review NWZ" loading="lazy">
+<img class="content-image" src="./websitepics/DSC02765.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
+<img class="content-image" src="./websitepics/DSC02790.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
+<img class="content-image" src="./websitepics/DSC02873.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
+<img class="content-image" src="./websitepics/DSC03249.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
+<img class="content-image" src="./websitepics/barbiere-review-nmz.png" alt="Il barbiere di Siviglia, review nmz" loading="lazy">
+<img class="content-image" src="./websitepics/DSC03254.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
+<img class="content-image" src="./websitepics/DSC03324.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
+<img class="content-image" src="./websitepics/DSC03410.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
 
 </div>
 
@@ -1003,13 +1201,13 @@ w/ adriana bastidas gamboa, giuliana gianfaldoni, dmitry ivanchey, gabriele sago
 
 <div class="image-gallery with-sticky-text">
 
-<img class="content-image" src="./websitepics/tancredi-01.webp">
-<img class="content-image" src="./websitepics/tancredi-02.webp">
-<img class="content-image" src="./websitepics/tancredi-review-opernfreund.png">
-<img class="content-image" src="./websitepics/tancredi-03.webp">
-<img class="content-image" src="./websitepics/tancredi-04.webp">
-<img class="content-image" src="./websitepics/tancredi-review-opernmagazin.png">
-<img class="content-image" src="./websitepics/tancredi-05.webp">
+<img class="content-image" src="./websitepics/tancredi-01.webp" alt="Tancredi, Oper Köln" loading="lazy">
+<img class="content-image" src="./websitepics/tancredi-02.webp" alt="Tancredi, Oper Köln" loading="lazy">
+<img class="content-image" src="./websitepics/tancredi-review-opernfreund.png" alt="Tancredi, review Der Opernfreund" loading="lazy">
+<img class="content-image" src="./websitepics/tancredi-03.webp" alt="Tancredi, Oper Köln" loading="lazy">
+<img class="content-image" src="./websitepics/tancredi-04.webp" alt="Tancredi, Oper Köln" loading="lazy">
+<img class="content-image" src="./websitepics/tancredi-review-opernmagazin.png" alt="Tancredi, review Opernmagazin" loading="lazy">
+<img class="content-image" src="./websitepics/tancredi-05.webp" alt="Tancredi, Oper Köln" loading="lazy">
 
 </div>
 
@@ -1083,6 +1281,36 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
+    /* NEW: UPCOMING — hide shows whose last date has passed */
+
+    (function pruneUpcoming() {
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const shows = document.querySelectorAll('.upcoming-list li[data-until]');
+        const undated = document.querySelectorAll('.upcoming-list li:not([data-until])');
+        let visible = 0;
+
+        shows.forEach(function (show) {
+            const until = new Date(show.getAttribute('data-until') + 'T23:59:59');
+            if (until < today) {
+                show.remove();
+            } else {
+                visible++;
+            }
+        });
+
+        if (visible === 0) {
+            undated.forEach(function (li) { li.remove(); });
+            const empty = document.querySelector('.upcoming-empty');
+            if (empty) {
+                empty.style.display = 'block';
+            }
+        }
+    })();
+
+
     /* INITIAL STATE */
 
     contentSections.forEach(function (section) {
@@ -1091,6 +1319,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     navItems.forEach(function (item) {
         item.classList.remove('active');
+
+        /* NEW: menu works with the keyboard and screen readers */
+        item.setAttribute('role', 'button');
+        item.setAttribute('tabindex', '0');
     });
 
     if (idleImage && idleImages.length) {
@@ -1195,103 +1427,187 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* NAVIGATION */
 
+    function setHash(target) {
+        /* NEW: address bar shows e.g. larsmarcelbraun.com/#humanoid,
+           so a single production can be sent as a link */
+        const url = target
+            ? '#' + encodeURIComponent(target)
+            : window.location.pathname + window.location.search;
+        history.replaceState(null, '', url);
+    }
+
+
+    function closeAll() {
+
+        navItems.forEach(function (nav) {
+            nav.classList.remove('active');
+        });
+
+        contentSections.forEach(function (section) {
+            section.classList.remove('active');
+        });
+    }
+
+
+    function openSection(item) {
+
+        const target =
+            item.getAttribute('data-target');
+
+        const targetSection =
+            document.getElementById(target);
+
+        if (!targetSection) {
+            return;
+        }
+
+        const alreadyActive =
+            item.classList.contains('active');
+
+
+        /* Clicking active item closes it */
+
+        if (alreadyActive) {
+
+            item.classList.remove('active');
+            targetSection.classList.remove('active');
+
+            showNavigation();
+
+            if (idleGallery) {
+                idleGallery.classList.remove('hidden');
+            }
+
+            setHash(null);
+
+            return;
+        }
+
+
+        /* Close all other sections, open selected */
+
+        closeAll();
+
+        item.classList.add('active');
+        targetSection.classList.add('active');
+
+        if (idleGallery) {
+            idleGallery.classList.add('hidden');
+        }
+
+        setHash(target);
+
+
+        /* Project gallery */
+
+        const gallery =
+            targetSection.querySelector(
+                '.image-gallery.with-sticky-text'
+            );
+
+        if (gallery) {
+
+            gallery.scrollTop = 0;
+
+            if (isMobile()) {
+
+                createMobileTextOverlay();
+
+                const contentText =
+                    targetSection.querySelector(
+                        '.content-text.sticky'
+                    );
+
+                setupGalleryObserver(
+                    gallery,
+                    contentText
+                );
+
+                showNavigation();
+            }
+        }
+
+
+        /* Bio, upcoming, email, instagram always start at the top */
+
+        if (!gallery) {
+
+            targetSection.scrollTop = 0;
+
+            showNavigation();
+        }
+    }
+
+
     navItems.forEach(function (item) {
 
         item.addEventListener('click', function () {
+            openSection(this);
+        });
 
-            const target =
-                this.getAttribute('data-target');
-
-            const targetSection =
-                document.getElementById(target);
-
-            if (!targetSection) {
-                return;
+        item.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openSection(this);
             }
-
-            const alreadyActive =
-                this.classList.contains('active');
-
-
-            /* Clicking active item closes it */
-
-            if (alreadyActive) {
-
-                this.classList.remove('active');
-                targetSection.classList.remove('active');
-
-                showNavigation();
-
-                if (idleGallery) {
-                    idleGallery.classList.remove('hidden');
-                }
-
-                return;
-            }
-
-
-            /* Close all other sections */
-
-            navItems.forEach(function (nav) {
-                nav.classList.remove('active');
-            });
-
-            contentSections.forEach(function (section) {
-                section.classList.remove('active');
-            });
-
-
-            /* Open selected section */
-
-            this.classList.add('active');
-            targetSection.classList.add('active');
-
-            if (idleGallery) {
-                idleGallery.classList.add('hidden');
-            }
-
-
-            /* Project gallery */
-
-            const gallery =
-                targetSection.querySelector(
-                    '.image-gallery.with-sticky-text'
-                );
-
-            if (gallery) {
-
-                gallery.scrollTop = 0;
-
-                if (isMobile()) {
-
-                    createMobileTextOverlay();
-
-                    const contentText =
-                        targetSection.querySelector(
-                            '.content-text.sticky'
-                        );
-
-                    setupGalleryObserver(
-                        gallery,
-                        contentText
-                    );
-
-                    showNavigation();
-                }
-            }
-
-
-            /* Bio always starts at bio text */
-
-            if (target === 'lars-marcel-braun') {
-
-                targetSection.scrollTop = 0;
-
-                showNavigation();
-            }
-
         });
     });
+
+
+    /* NEW: HOVER PREVIEW (only with a mouse, never on phones) */
+
+    const hoverPreview = document.getElementById('hover-preview');
+    const hoverImage = document.getElementById('hover-preview-image');
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    function hidePreview() {
+        if (hoverPreview) {
+            hoverPreview.classList.remove('visible');
+        }
+    }
+
+    navItems.forEach(function (item) {
+
+        const section =
+            document.getElementById(item.getAttribute('data-target'));
+
+        const firstPhoto = section
+            ? section.querySelector('.image-gallery.with-sticky-text img')
+            : null;
+
+        if (!firstPhoto || !hoverPreview) {
+            return; /* bio, upcoming, email, instagram: no preview */
+        }
+
+        item.addEventListener('mouseenter', function () {
+
+            if (!canHover.matches || isMobile() ||
+                item.classList.contains('active')) {
+                return;
+            }
+
+            hoverImage.src = firstPhoto.getAttribute('src');
+            hoverPreview.classList.add('visible');
+        });
+
+        item.addEventListener('mouseleave', hidePreview);
+        item.addEventListener('click', hidePreview);
+    });
+
+
+    /* NEW: open the section named in the link, e.g. /#upcoming */
+
+    if (window.location.hash) {
+
+        const wanted =
+            decodeURIComponent(window.location.hash.slice(1));
+
+        navItems.forEach(function (item) {
+            if (item.getAttribute('data-target') === wanted) {
+                openSection(item);
+            }
+        });
+    }
 
 
     /* DESKTOP / ORIENTATION CHANGE */
