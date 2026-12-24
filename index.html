@@ -1206,7 +1206,7 @@ küchenbrigade: ensemble modern</div>
 
 <!-- NACHHALL -->
 
-<div class="content-section" id="nachhall">
+<div class="content-section" id="nachhall" data-hover="./websitepics/MS100288.jpg">
 
 <div class="content-with-images">
 
@@ -1539,7 +1539,7 @@ loading="lazy">
 
 <!-- BARBIERE -->
 
-<div class="content-section" id="il-barbiere">
+<div class="content-section" id="il-barbiere" data-hover="./websitepics/DSC02645.jpg">
 
 <div class="content-with-images">
 
@@ -2131,7 +2131,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            showPicture(firstPhoto.getAttribute('src'));
+            /* hover picture: the project's data-hover="..." if set,
+               otherwise its first photo */
+            showPicture(section.getAttribute('data-hover') ||
+                        firstPhoto.getAttribute('src'));
         });
 
         item.addEventListener('mouseleave', hidePreview);
