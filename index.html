@@ -674,14 +674,22 @@ iframe {
     }
 
     #lars-marcel-braun > .content-text {
-        flex: 0 1 600px;
+        flex: 0 1 520px;
         margin: 0;
     }
 
+    /* the portrait: larger, and it stays in view while the text scrolls */
     .bio-gallery {
-        flex: 0 1 420px;
-        margin: 70px 0 0 0; /* starts a little lower than the text */
+        flex: 1 1 560px;
+        max-width: 900px;
+        margin: 40px 0 0 0;
         gap: 60px;
+        position: sticky;
+        top: 40px;
+    }
+
+    .bio-gallery .bio-photo .content-image.portrait {
+        max-height: calc(100vh - 110px);
     }
 
     .bio-gallery .bio-photo {
@@ -978,6 +986,43 @@ iframe {
         font-size: 10px;
         background: rgba(255,255,255,0.7);
         padding: 1px 4px;
+    }
+}
+
+
+/* EMAIL ADDRESS ON THE PHOTO */
+
+.photo-email {
+    position: absolute;
+    left: 50%;
+    top: 50%;               /* height on the photo: 50% = middle, lower % = higher up */
+    transform: translate(-50%, -50%);
+    padding: 12px 16px;     /* bigger tap area */
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    white-space: nowrap;
+    text-shadow: 0 0 14px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.6);
+    opacity: 0;
+    animation: emailIn 0.8s ease 0.6s forwards;
+}
+
+.photo-email:hover,
+.photo-email:focus-visible {
+    text-decoration: underline;
+    outline: none;
+}
+
+@keyframes emailIn {
+    to { opacity: 1; }
+}
+
+@media screen and (max-width: 768px) {
+    #email .email-photo {
+        height: 100%;
+    }
+    .photo-email {
+        font-size: 16px;
     }
 }
 
@@ -1618,18 +1663,9 @@ loading="lazy">
 
 <div class="content-section" id="email">
 
-<div class="content-text right-align">
-
-<a
-href="mailto:braun.lars@icloud.com"
-class="content-link">
-braun.lars@icloud.com
-</a>
-
-</div>
-
-<figure class="page-photo">
+<figure class="page-photo email-photo">
 <img class="content-image" src="./websitepics/R1-02008-0007.JPG" alt="Portrait of Lars Marcel Braun" loading="lazy">
+<a href="mailto:braun.lars@icloud.com" class="photo-email">braun.lars@icloud.com</a>
 <figcaption>*photo alex de brabant*</figcaption>
 </figure>
 </div>
@@ -1940,7 +1976,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* BIO PARALLAX */
 
-    const PARALLAX_STRENGTH = 1;           /* 0 = off, 1 = default, 2 = stronger */
+    const PARALLAX_STRENGTH = 0;           /* 0 = off (the portrait now stays in view), 1 = drift */
     const photoSpeeds = [0.08]; /* how fast the portrait drifts */
     const bioPhotos = document.querySelectorAll('.bio-gallery .bio-photo');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
