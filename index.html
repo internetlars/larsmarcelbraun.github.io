@@ -109,31 +109,33 @@ body {
 }
 
 
-/* IMAGE ANIMATION */
+/* OPENING FADE
+   A page (pictures, production details, credit) fades in as one
+   when it is opened. */
+
+:root {
+    --open-fade: 1.2s; /* fade-in speed when opening a page: higher = slower */
+}
 
 .content-image,
 iframe {
-    opacity: 0;
     transition:
-        opacity 0.8s ease-in-out,
         transform 0.3s ease,
         box-shadow 0.3s ease;
 }
 
-.content-section.active .content-image,
-.content-section.active iframe {
-    animation: fadeInUp 0.8s ease-in-out 0.3s forwards;
+.content-section.active {
+    animation: pageIn var(--open-fade) ease both;
 }
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
+@keyframes pageIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+    .content-section.active {
+        animation: none;
     }
 }
 
@@ -362,6 +364,17 @@ iframe {
 
 .hover-layer.shown {
     opacity: 1;
+}
+
+/* while a project opens from its hover picture: the white backing goes,
+   so the page fades in underneath and the picture hands over to the first slide */
+.hover-preview.handoff {
+    background: transparent;
+    transition: none;
+}
+
+.hover-preview.handoff .hover-layer {
+    transition: opacity var(--open-fade) ease;
 }
 
 
@@ -1018,7 +1031,8 @@ iframe {
 }
 
 @media screen and (max-width: 768px) {
-    #email .email-photo {
+    #email .email-photo,
+    #instagram .email-photo {
         height: 100%;
     }
     .photo-email {
@@ -1675,16 +1689,10 @@ loading="lazy">
 
 <div class="content-section" id="instagram">
 
-<div class="content-text">
-
-<a
-href="https://instagram.com/internetlars"
-target="_blank"
-class="content-link">
-@internetlars
-</a>
-
-</div>
+<figure class="page-photo email-photo">
+<img class="content-image" src="./websitepics/instagram.jpg" alt="Lars Marcel Braun" loading="lazy">
+<a href="https://instagram.com/internetlars" target="_blank" rel="noopener" class="photo-email">@internetlars</a>
+</figure>
 </div>
 
 
@@ -1895,6 +1903,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (alreadyActive) {
 
+            endHandOff();
             item.classList.remove('active');
             targetSection.classList.remove('active');
 
@@ -1910,7 +1919,7 @@ document.addEventListener('DOMContentLoaded', function () {
         /* Close all other sections, open selected */
 
         closeAll();
-        hidePreview(true); /* also when opened with the keyboard */
+        handOff(targetSection); /* hover picture blends into the page */
 
         item.classList.add('active');
         targetSection.classList.add('active');
@@ -2053,6 +2062,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function hidePreview(now) {
         if (!hoverPreview) { return; }
+        if (hoverPreview.classList.contains('handoff')) { return; } /* a page is opening */
         clearTimeout(hideTimer);
         wantedSrc = null;
         const hide = function () {
@@ -2060,6 +2070,54 @@ document.addEventListener('DOMContentLoaded', function () {
         };
         /* a short pause, so moving to the next name doesn't blink */
         if (now === true) { hide(); } else { hideTimer = setTimeout(hide, 120); }
+    }
+
+    /* Opening a project while its hover picture shows: the page fades in
+       under the picture. If the first slide is the same photo, the picture
+       simply stays; otherwise it blends into the first slide. */
+    let handOffTimers = [];
+
+    function fadeMs() {
+        const v = getComputedStyle(document.documentElement)
+            .getPropertyValue('--open-fade').trim();
+        const n = parseFloat(v);
+        if (isNaN(n)) { return 1200; }
+        return v.endsWith('ms') ? n : n * 1000;
+    }
+
+    function endHandOff() {
+        if (!hoverPreview) { return; }
+        handOffTimers.forEach(clearTimeout);
+        handOffTimers = [];
+        hoverPreview.classList.remove('visible'); /* instant: no transition during handoff */
+        void hoverPreview.offsetWidth; /* apply that before the fade comes back */
+        hoverPreview.classList.remove('handoff');
+    }
+
+    function handOff(section) {
+        if (!hoverPreview) { return; }
+        if (hoverPreview.classList.contains('handoff')) { endHandOff(); }
+        if (!hoverPreview.classList.contains('visible') || reduceMotion.matches) {
+            hidePreview(true);
+            return;
+        }
+        clearTimeout(hideTimer);
+        wantedSrc = null;
+        hoverPreview.classList.add('handoff');
+
+        const ms = fadeMs();
+        const first = section.querySelector('.image-gallery.with-sticky-text img');
+        const shown = hoverPreview.querySelector('.hover-layer.shown');
+        const same = first && shown &&
+            first.getAttribute('src') === shown.getAttribute('src');
+
+        if (shown && !same) {
+            /* start once the first slide is partly in, so there is no dip */
+            handOffTimers.push(setTimeout(function () {
+                shown.classList.remove('shown');
+            }, ms * 0.4));
+        }
+        handOffTimers.push(setTimeout(endHandOff, same ? ms : ms * 1.4));
     }
 
     function showPicture(src) {
@@ -2138,7 +2196,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         item.addEventListener('mouseleave', hidePreview);
-        item.addEventListener('click', function () { hidePreview(true); });
+
     });
 
 
