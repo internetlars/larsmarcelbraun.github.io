@@ -5,13 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>lars marcel braun 라스</title>
 
-    <!-- NEW: what Google and link previews (WhatsApp, iMessage, Slack, email) show -->
+    <!-- what Google and link previews (WhatsApp, iMessage, Slack, email) show -->
     <meta name="description" content="Lars Marcel Braun – stage director working across opera, theatre and the visual arts. Based between Berlin and Switzerland.">
     <meta property="og:title" content="lars marcel braun – stage director">
     <meta property="og:description" content="Opera, theatre and the visual arts. Berlin / Switzerland.">
     <meta property="og:image" content="https://www.larsmarcelbraun.com/websitepics/R1-02008-0007.JPG">
     <meta property="og:url" content="https://www.larsmarcelbraun.com">
     <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.larsmarcelbraun.com/">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Lars Marcel Braun",
+        "jobTitle": "Stage director",
+        "url": "https://www.larsmarcelbraun.com/",
+        "sameAs": ["https://instagram.com/internetlars"]
+    }
+    </script>
 
 <style>
 * {
@@ -72,33 +84,10 @@ body {
 }
 
 
-/* NEW: very subtle space above and below the block of projects */
+/* very subtle space above and below the block of projects */
 .nav-item:not(.project) + .nav-item.project,
 .nav-item.project + .nav-item:not(.project) {
     margin-top: 3px; /* gap size */
-}
-
-/* NEW: small black line symbols (dates, email) that match the type */
-.nav-icon {
-    width: 1em;
-    height: 1em;
-    vertical-align: -0.15em;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.nav-symbol {
-    width: max-content;
-}
-
-/* symbols can't be underlined, so a thin line marks hover / open */
-.nav-item.nav-symbol:hover .nav-icon,
-.nav-item.nav-symbol.active .nav-icon,
-.nav-item.nav-symbol:focus-visible .nav-icon {
-    stroke-width: 1.9;
 }
 
 .content-area {
@@ -283,7 +272,7 @@ iframe {
 }
 
 
-/* NEW: BIO PHOTO SERIES
+/* BIO PHOTO SERIES
    Several portraits stacked, each with its own small credit line,
    so photos by different photographers can sit side by side. */
 
@@ -307,7 +296,7 @@ iframe {
 }
 
 
-/* NEW: UPCOMING */
+/* UP NEXT (dates) */
 
 .upcoming-list {
     list-style: none;
@@ -324,20 +313,12 @@ iframe {
     margin-bottom: 28px;
 }
 
-.upcoming-date {
-    display: block;
-}
-
-.upcoming-title {
-    font-style: italic;
-}
-
 .upcoming-empty {
     display: none;
 }
 
 
-/* NEW: HOVER PREVIEW
+/* HOVER PREVIEW
    Hovering a project name fades in its first photo over the content area. */
 
 .hover-preview {
@@ -384,33 +365,6 @@ iframe {
 }
 
 
-/* IDLE / OPENING IMAGE */
-
-.idle-gallery {
-    display: flex;
-    width: 100%;
-    min-height: 100vh;
-    padding: 40px;
-    align-items: flex-start;
-    justify-content: center;
-}
-
-.idle-gallery.hidden {
-    display: none;
-}
-
-.idle-gallery img {
-    display: block;
-    width: 100%;
-    max-width: 600px;
-    height: 80vh;
-    object-fit: contain;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-
 /* =========================================================
    IPHONE / MOBILE
    ========================================================= */
@@ -452,10 +406,6 @@ iframe {
         visibility: hidden;
     }
 
-    .desktop-nav-gap {
-        display: none;
-    }
-
     .hover-preview {
         display: none;
     }
@@ -472,34 +422,6 @@ iframe {
         min-height: 0; /* critical: overrides desktop min-height: 100vh */
         margin: 0;
         overflow: hidden;
-    }
-
-    .idle-gallery {
-        display: flex;
-        width: 100%;
-        height: 100%;
-        min-height: 0;
-        margin: 0;
-        padding: 0;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-    }
-
-    .idle-gallery.hidden {
-        display: none;
-    }
-
-    .idle-gallery img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        max-width: none;
-        object-fit: contain;
-        object-position: center center;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
     }
 
     .content-section {
@@ -738,7 +660,7 @@ iframe {
     }
 }
 
-/* NEW: BIO PARALLAX (desktop only)
+/* BIO PARALLAX (desktop only)
    Portraits sit in a column right of the text and drift at slightly different
    speeds while scrolling. Photos stay uncropped, credits move with them. */
 
@@ -770,7 +692,7 @@ iframe {
 }
 
 
-/* NEW: BIO LANGUAGE SWITCH */
+/* BIO LANGUAGE SWITCH */
 
 .bio-text {
     white-space: normal;
@@ -799,7 +721,7 @@ iframe {
 }
 
 
-/* NEW: press quotes as text slides */
+/* press quotes as text slides */
 
 .image-gallery.with-sticky-text .content-image.quote-slide {
     display: flex;
@@ -845,7 +767,7 @@ iframe {
 }
 
 
-/* NEW: link slide (nachhall video) */
+/* link slide (nachhall video) */
 
 .image-gallery.with-sticky-text a.content-image.video-link {
     display: flex;
@@ -864,7 +786,7 @@ iframe {
 
 
 /* =========================================================
-   NEW: BALANCED PROJECT LAYOUT (desktop only)
+   BALANCED PROJECT LAYOUT (desktop only)
    menu left | pictures centred in the window | description right.
    The description mirrors the menu: same width, same top line,
    same distance from the edge. The hover picture uses exactly
@@ -991,7 +913,7 @@ iframe {
 <li class="nav-item project" data-target="slagroom">slagroom</li>
 <li class="nav-item" data-target="dates">up next</li>
 <li class="nav-item" data-target="email">email</li>
-<li class="nav-item nav-symbol" data-target="instagram" aria-label="instagram" title="instagram">@</li>
+<li class="nav-item" data-target="instagram" aria-label="instagram" title="instagram">@</li>
 
 </ul>
 </nav>
@@ -1006,8 +928,6 @@ iframe {
     </div>
 </div>
 
-<!-- start page is empty: pictures only appear when hovering a project -->
-<div class="idle-gallery hidden" id="idle-gallery" aria-hidden="true"></div>
 
 
 <!-- BIO -->
@@ -1081,7 +1001,7 @@ loading="lazy">
 </div>
 
 
-<!-- NEW: UPCOMING
+<!-- UP NEXT (dates)
      Each show hides itself automatically the day after its data-until date,
      so the list never shows anything out of date.
      To add a show: copy one <li> block. -->
@@ -1471,6 +1391,17 @@ Detmolder Schloss Spatzen</div>
 </div>
 <img class="content-image" src="./websitepics/DasSchlauFuchs_FotoJQ_283.jpg" alt="Das schlaue Füchslein, Landestheater Detmold" loading="lazy">
 
+
+<iframe
+class="content-image"
+src="https://www.youtube.com/embed/ikvMt1AbXwI"
+title="Das schlaue Füchslein, trailer"
+frameborder="0"
+allow="encrypted-media; picture-in-picture; fullscreen"
+allowfullscreen
+loading="lazy">
+</iframe>
+
 </div>
 
 <div class="credits with-sticky-text">*photos copyright jochen quast*</div>
@@ -1521,6 +1452,17 @@ w/ aksel daveyan, penelope kendros, chanhee cho, leilei xie, seungweon lee, arth
 <img class="content-image" src="./websitepics/DSC03324.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
 <img class="content-image" src="./websitepics/DSC03410.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
 
+
+<iframe
+class="content-image"
+src="https://www.youtube.com/embed/SDKPcSvE0hU"
+title="Il barbiere di Siviglia, trailer"
+frameborder="0"
+allow="encrypted-media; picture-in-picture; fullscreen"
+allowfullscreen
+loading="lazy">
+</iframe>
+
 </div>
 
 <div class="credits with-sticky-text">*photos copyright stefan walzl*</div>
@@ -1570,6 +1512,17 @@ w/ adriana bastidas gamboa, giuliana gianfaldoni, dmitry ivanchey, gabriele sago
 <cite>— Das Opernmagazin</cite>
 </div>
 <img class="content-image" src="./websitepics/tancredi-05.webp" alt="Tancredi, Oper Köln" loading="lazy">
+
+
+<iframe
+class="content-image"
+src="https://www.youtube.com/embed/Xbr7JOvhIi4"
+title="Tancredi, trailer"
+frameborder="0"
+allow="encrypted-media; picture-in-picture; fullscreen"
+allowfullscreen
+loading="lazy">
+</iframe>
 
 </div>
 
@@ -1623,7 +1576,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const navItems = document.querySelectorAll('.nav-item');
     const contentSections = document.querySelectorAll('.content-section');
     const sidebar = document.querySelector('.sidebar');
-    const idleGallery = document.getElementById('idle-gallery');
 
 
     let mobileTextOverlay = null;
@@ -1634,7 +1586,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    /* NEW: UPCOMING — hide shows whose last date has passed */
+    /* UP NEXT — hide shows whose last date has passed */
 
     (function pruneUpcoming() {
 
@@ -1680,7 +1632,7 @@ document.addEventListener('DOMContentLoaded', function () {
     navItems.forEach(function (item) {
         item.classList.remove('active');
 
-        /* NEW: menu works with the keyboard and screen readers */
+        /* menu works with the keyboard and screen readers */
         item.setAttribute('role', 'button');
         item.setAttribute('tabindex', '0');
     });
@@ -1780,7 +1732,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /* NAVIGATION */
 
     function setHash(target) {
-        /* NEW: address bar shows e.g. larsmarcelbraun.com/#humanoid,
+        /* address bar shows e.g. larsmarcelbraun.com/#humanoid,
            so a single production can be sent as a link */
         const url = target
             ? '#' + encodeURIComponent(target)
@@ -1836,13 +1788,10 @@ document.addEventListener('DOMContentLoaded', function () {
         /* Close all other sections, open selected */
 
         closeAll();
+        hidePreview(true); /* also when opened with the keyboard */
 
         item.classList.add('active');
         targetSection.classList.add('active');
-
-        if (idleGallery) {
-            idleGallery.classList.add('hidden');
-        }
 
         setHash(target);
 
@@ -1877,7 +1826,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
 
-        /* Bio, upcoming, email, instagram always start at the top */
+        /* Bio, up next, email, instagram always start at the top */
 
         if (!gallery) {
 
@@ -1903,7 +1852,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
-    /* NEW: BIO PARALLAX */
+    /* BIO PARALLAX */
 
     const PARALLAX_STRENGTH = 1;           /* 0 = off, 1 = default, 2 = stronger */
     const photoSpeeds = [0.05, 0.12, 0.08]; /* each portrait drifts at its own speed */
@@ -1942,7 +1891,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
-    /* NEW: BIO LANGUAGE SWITCH (remembers the choice) */
+    /* BIO LANGUAGE SWITCH (remembers the choice) */
 
     const langButtons = document.querySelectorAll('.lang-switch button');
 
@@ -1967,7 +1916,7 @@ document.addEventListener('DOMContentLoaded', function () {
     } catch (e) {}
 
 
-    /* NEW: HOVER PREVIEW (only with a mouse, never on phones)
+    /* HOVER PREVIEW (only with a mouse, never on phones)
        The preview fades in, then crossfades softly between projects. */
 
     const hoverPreview = document.getElementById('hover-preview');
@@ -1981,6 +1930,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let hideTimer = null;
 
     function hidePreview(now) {
+        if (!hoverPreview) { return; }
         clearTimeout(hideTimer);
         wantedSrc = null;
         const hide = function () {
@@ -1999,11 +1949,20 @@ document.addEventListener('DOMContentLoaded', function () {
         const firstShow = !hoverPreview.classList.contains('visible');
 
         if (firstShow) {
-            /* nothing showing: put the picture straight in, fade the panel */
-            layers.forEach(function (l) { l.classList.remove('shown'); });
-            current.src = src;
-            current.classList.add('shown');
-            hoverPreview.classList.add('visible');
+            /* nothing showing: load the picture, then fade it in
+               (waiting for the load avoids a half-drawn picture on slow connections) */
+            layers.forEach(function (l) { l.classList.remove('shown'); l.onload = null; });
+            const reveal = function () {
+                if (wantedSrc !== src) { return; }
+                current.classList.add('shown');
+                hoverPreview.classList.add('visible');
+            };
+            if (current.getAttribute('src') === src && current.complete) {
+                reveal();
+            } else {
+                current.onload = reveal;
+                current.src = src;
+            }
             return;
         }
 
@@ -2058,7 +2017,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
-    /* NEW: open the section named in the link, e.g. /#upcoming */
+    /* open the section named in the link, e.g. /#humanoid */
 
     if (window.location.hash) {
 
