@@ -114,7 +114,9 @@ body {
    when it is opened. */
 
 :root {
-    --open-fade: 1.2s; /* fade-in speed when opening a page: higher = slower */
+    --open-fade: 2.2s;  /* fade-in speed when opening a page: higher = slower */
+    --hover-fade: 2s;   /* fade-in speed of the hover picture: higher = slower */
+    --fade-curve: cubic-bezier(0.45, 0, 0.25, 1); /* starts and ends gently */
 }
 
 .content-image,
@@ -125,7 +127,21 @@ iframe {
 }
 
 .content-section.active {
-    animation: pageIn var(--open-fade) ease both;
+    animation: pageIn var(--open-fade) var(--fade-curve) both;
+}
+
+/* each photo fades in only once it has fully loaded, so a slow picture
+   never pops in; the text doesn't wait for it */
+img.content-image {
+    opacity: 0;
+    transition:
+        opacity var(--open-fade) var(--fade-curve),
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+img.content-image.img-ready {
+    opacity: 1;
 }
 
 @keyframes pageIn {
@@ -136,6 +152,9 @@ iframe {
 @media (prefers-reduced-motion: reduce) {
     .content-section.active {
         animation: none;
+    }
+    img.content-image {
+        transition: none;
     }
 }
 
@@ -336,7 +355,7 @@ iframe {
     background: white;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 1.2s ease; /* fade speed: higher = slower */
+    transition: opacity var(--hover-fade) var(--fade-curve);
     z-index: 500;
 }
 
@@ -359,7 +378,7 @@ iframe {
     height: 100%;
     object-fit: contain;
     opacity: 0;
-    transition: opacity 0.9s ease; /* crossfade speed: higher = slower */
+    transition: opacity calc(var(--hover-fade) * 0.8) var(--fade-curve); /* crossfade between projects */
 }
 
 .hover-layer.shown {
@@ -374,7 +393,7 @@ iframe {
 }
 
 .hover-preview.handoff .hover-layer {
-    transition: opacity var(--open-fade) ease;
+    transition: opacity var(--open-fade) var(--fade-curve);
 }
 
 
@@ -1922,6 +1941,7 @@ document.addEventListener('DOMContentLoaded', function () {
         handOff(targetSection); /* hover picture blends into the page */
 
         item.classList.add('active');
+        targetSection.dataset.openedAt = Date.now();
         targetSection.classList.add('active');
 
         setHash(target);
@@ -2119,6 +2139,60 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         handOffTimers.push(setTimeout(endHandOff, same ? ms : ms * 1.4));
     }
+
+    /* photos: show each one only once loaded and decoded */
+    document.querySelectorAll('img.content-image').forEach(function (img) {
+        const ready = function () {
+            /* arrived right as its page opened (e.g. from cache): let the
+               page's own fade carry it, so it doesn't fade twice */
+            const sec = img.closest('.content-section');
+            const opened = sec ? Number(sec.dataset.openedAt || 0) : 0;
+            if (Date.now() - opened < 300) {
+                img.style.transition = 'none';
+                img.classList.add('img-ready');
+                void img.offsetWidth;
+                img.style.transition = '';
+            } else {
+                img.classList.add('img-ready');
+            }
+        };
+        const whenLoaded = function () {
+            if (img.decode) { img.decode().then(ready, ready); } else { ready(); }
+        };
+        if (img.complete && img.naturalWidth) { ready(); }
+        else {
+            img.addEventListener('load', whenLoaded);
+            img.addEventListener('error', ready);
+        }
+    });
+
+    /* computers: once the page has settled, quietly load each project's
+       hover picture and first slide, so they are ready when wanted
+       (skipped on phones and with data saver on) */
+    window.addEventListener('load', function () {
+        const conn = navigator.connection;
+        if (isMobile() || !canHover.matches || (conn && conn.saveData)) { return; }
+        const idle = window.requestIdleCallback || function (f) { setTimeout(f, 1500); };
+        idle(function () {
+            const urls = [];
+            navItems.forEach(function (item) {
+                const sec = document.getElementById(item.getAttribute('data-target'));
+                const first = sec && sec.querySelector('.image-gallery.with-sticky-text img');
+                if (!first) { return; }
+                [sec.getAttribute('data-hover'), first.getAttribute('src')].forEach(function (u) {
+                    if (u && urls.indexOf(u) < 0) { urls.push(u); }
+                });
+            });
+            /* one after another, so they never compete with what's on screen */
+            (function next() {
+                const u = urls.shift();
+                if (!u) { return; }
+                const im = new Image();
+                im.onload = im.onerror = next;
+                im.src = u;
+            })();
+        });
+    });
 
     function showPicture(src) {
 
