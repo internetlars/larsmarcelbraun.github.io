@@ -324,7 +324,7 @@ iframe {
     background: white;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.4s ease;
+    transition: opacity 1.2s ease; /* fade speed: higher = slower */
     z-index: 500;
 }
 
@@ -695,6 +695,98 @@ iframe {
     }
 }
 
+/* NEW: BIO LANGUAGE SWITCH */
+
+.bio-text {
+    white-space: normal;
+}
+
+.bio-lang p {
+    margin-bottom: 1.3em;
+}
+
+.lang-switch {
+    margin-bottom: 20px;
+}
+
+.lang-switch button {
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: black;
+    cursor: pointer;
+}
+
+.lang-switch button:hover,
+.lang-switch button.active {
+    text-decoration: underline;
+}
+
+
+/* NEW: press quotes as text slides */
+
+.image-gallery.with-sticky-text .content-image.quote-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+    background: white;
+    box-shadow: none;
+    white-space: normal;
+    overflow-y: auto;
+}
+
+.quote-slide blockquote {
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.quote-slide cite {
+    display: block;
+    font-size: 12px;
+    font-style: italic;
+    margin: 8px 0 28px 0;
+}
+
+.quote-slide cite:last-child {
+    margin-bottom: 0;
+}
+
+.quote-slide cite a {
+    color: black;
+}
+
+@media screen and (max-width: 768px) {
+    .image-gallery.with-sticky-text .content-image.quote-slide {
+        padding: 20px;
+    }
+    .quote-slide blockquote {
+        font-size: 14px;
+    }
+    .quote-slide cite {
+        margin-bottom: 16px;
+    }
+}
+
+
+/* NEW: link slide (nachhall video) */
+
+.image-gallery.with-sticky-text a.content-image.video-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    text-decoration: none;
+    font-size: 16px;
+    font-style: italic;
+    background: white;
+}
+
+.image-gallery.with-sticky-text a.content-image.video-link:hover {
+    text-decoration: underline;
+}
+
 </style>
 </head>
 
@@ -731,21 +823,20 @@ iframe {
     <img id="hover-preview-image" alt="">
 </div>
 
-<div class="idle-gallery" id="idle-gallery" aria-hidden="true">
-    <img id="idle-image" src="./websitepics/MS100215.jpg" alt="">
-</div>
+<!-- start page is empty: pictures only appear when hovering a project -->
+<div class="idle-gallery hidden" id="idle-gallery" aria-hidden="true"></div>
 
 
 <!-- BIO -->
 
 <div class="content-section" id="lars-marcel-braun">
 
-<div class="content-text">
+<div class="content-text bio-text">
+<div class="lang-switch"><button type="button" data-lang="en" class="active">en</button> / <button type="button" data-lang="de">de</button></div>
+<div class="bio-lang" lang="en">
 <p>Lars Marcel Braun is a stage director working across opera, theatre, and the visual arts. With roots in South Korea, born in Aachen and raised in the San Francisco Bay Area, he is based between Berlin and Switzerland. His approach to directing draws on the Felsenstein tradition of detailed character work, alongside a particular interest in the theatrical possibilities of space.</p>
 
 <p>Since making his directorial debut with the Austrian premiere of Oscar Strasnoy’s <em>Geschichte</em> at Oper Graz in 2023, Braun has directed productions at the Semperoper Dresden (<em>humanoid</em>), Oper Köln (<em>Tancredi, Co-Regie</em>), Oldenburgisches Staatstheater (<em>Il barbiere di Siviglia</em>), and Landestheater Detmold / Theater Winterthur (<em>Das schlaue Füchslein</em>), among others. In 2025, he directed the world premiere of <em>Nachhall</em> at ORF musikprotokoll as part of <em>steirischer herbst</em> in Graz. His productions have been praised by <em>nmz</em> for their detailed, character-driven direction, by <em>NWZ</em> for their dynamic theatricality, and by <em>Opernwelt</em> for their sensitivity to the score and its dramatic possibilities. <em>Das Opernglas</em> described his production of <em>Das schlaue Füchslein</em> as having “won the hearts of the audience by storm.”</p>
-
-<p>Braun also stages concert and gala formats. In 2024 he directed the <em>Opera Gala Rebuild Ukraine</em> at the Konzerthaus Berlin with the Deutsches Symphonie-Orchester Berlin, featuring Pretty Yende, Elsa Dreisig, and Stephen Costello among others. The evening raised more than one million euros for Ukrainian children affected by the war.</p>
 
 <p>Having studied cello from an early age, Braun went on to study physics, musicology, and Slavic literature in Zurich. While supporting his studies through various jobs in hospitality, he eventually found his way to the Opernhaus Zürich as an extra, where he discovered his passion for theatre and began pursuing directing. Following his first internships and assistant directing positions, he was invited by Barrie Kosky to join the Komische Oper Berlin, where he served as a staff director from 2014 to 2017.</p>
 
@@ -753,7 +844,25 @@ iframe {
 
 <p>Beyond the opera house, Braun has created immersive installations for Amsterdam’s Milkshake Festival, bringing together theatre, nightlife, drag, and dance. He also collaborates with Askonas Holt on international touring productions in artistic supervisory and production capacities, most recently with Joyce DiDonato, overseeing staging, lighting, video, and the theatrical realization of productions across venues.</p>
 
+<p>Braun also stages concert and gala formats. In 2024 he directed the <em>Opera Gala Rebuild Ukraine</em> at the Konzerthaus Berlin with the Deutsches Symphonie-Orchester Berlin, featuring Pretty Yende, Elsa Dreisig, and Stephen Costello among others. The evening raised more than one million euros for Ukrainian children affected by the war.</p>
+
 <p>Braun is a fellow of <em>Akademie Musiktheater heute</em> in the 2024–2026 Regie selection.</p>
+</div>
+<div class="bio-lang" lang="de" hidden>
+<p>Lars Marcel Braun ist Regisseur und arbeitet in den Bereichen Oper, Schauspiel und bildende Kunst. Mit südkoreanischen Wurzeln, in Aachen geboren und in der San Francisco Bay Area aufgewachsen, lebt er zwischen Berlin und der Schweiz. Seine Regiearbeit knüpft an die Felsenstein-Tradition einer genauen Figurenarbeit an und verbindet sie mit einem besonderen Interesse an den theatralen Möglichkeiten des Raums.</p>
+
+<p>Seit seinem Regiedebüt mit der österreichischen Erstaufführung von Oscar Strasnoys <em>Geschichte</em> an der Oper Graz 2023 inszenierte Braun unter anderem an der Semperoper Dresden (<em>humanoid</em>), der Oper Köln (<em>Tancredi</em>, Co-Regie), am Oldenburgischen Staatstheater (<em>Il barbiere di Siviglia</em>) sowie am Landestheater Detmold / Theater Winterthur (<em>Das schlaue Füchslein</em>). 2025 inszenierte er die Uraufführung von <em>Nachhall</em> beim ORF musikprotokoll im Rahmen des <em>steirischen herbst</em> in Graz. Die <em>nmz</em> lobte seine genaue, figurenbezogene Regie, die <em>NWZ</em> ihre dynamische Theatralität und die <em>Opernwelt</em> ihr feines Gespür für die Partitur und deren dramatische Möglichkeiten. <em>Das Opernglas</em> schrieb über <em>Das schlaue Füchslein</em>, die Neuinszenierung habe „die Herzen des Publikums im Sturm erobert“.</p>
+
+<p>Braun spielte von klein auf Violoncello und studierte später Physik, Musikwissenschaft und Slavistik in Zürich. Während er sein Studium mit verschiedenen Jobs in der Gastronomie finanzierte, kam er als Statist an das Opernhaus Zürich, wo er seine Leidenschaft für das Theater entdeckte und den Weg zur Regie einschlug. Nach ersten Hospitanzen und Regieassistenzen holte ihn Barrie Kosky an die Komische Oper Berlin, wo er von 2014 bis 2017 als Spielleiter engagiert war.</p>
+
+<p>Als Regieassistent und Mitarbeiter der Regie arbeitete er mit David Alden, Andreas Homoki, Eva-Maria Höckmayr, Jan Philipp Gloger, Kirill Serebrennikov, Ted Huffman, Benedict Andrews, Nanine Linning und Christian Spuck zusammen. Diese Arbeit führte ihn unter anderem an Det Kongelige Teater, die Deutsche Oper Berlin, die Deutsche Oper am Rhein, das Opernhaus Zürich, die Norwegische Nationaloper, zu den Bregenzer Festspielen und der Ruhrtriennale sowie in die Chicago Symphony Hall und die Carnegie Hall.</p>
+
+<p>Jenseits des Opernhauses schuf Braun immersive Installationen für das Amsterdamer Milkshake Festival, in denen Theater, Nachtleben, Drag und Tanz zusammenkommen. Außerdem arbeitet er mit Askonas Holt an internationalen Tourneeproduktionen in künstlerisch betreuender und produzierender Funktion, zuletzt mit Joyce DiDonato. Dabei verantwortet er Inszenierung, Licht, Video und die theatrale Umsetzung der Produktionen an wechselnden Spielorten.</p>
+
+<p>Darüber hinaus inszeniert Braun Konzert- und Galaformate. 2024 führte er Regie bei der <em>Operngala Rebuild Ukraine</em> im Konzerthaus Berlin mit dem Deutschen Symphonie-Orchester Berlin, unter anderem mit Pretty Yende, Elsa Dreisig und Stephen Costello. Der Abend erbrachte mehr als eine Million Euro für ukrainische Kinder, die vom Krieg betroffen sind.</p>
+
+<p>Braun ist Stipendiat der <em>Akademie Musiktheater heute</em> (Jahrgang 2024–2026, Regie).</p>
+</div>
 </div>
 
 <!-- CHANGED: several portraits, each with its own credit.
@@ -771,17 +880,17 @@ loading="lazy">
 <figure class="bio-photo">
 <img class="content-image portrait"
 src="./websitepics/portrait-02.jpg"
-alt="Lars Marcel Braun in rehearsal"
+alt="Lars Marcel Braun seated in a rehearsal studio"
 loading="lazy">
-<figcaption>*photo NAME*</figcaption>
+<figcaption>*photo alex de brabant*</figcaption>
 </figure>
 
 <figure class="bio-photo">
 <img class="content-image portrait"
 src="./websitepics/portrait-03.jpg"
-alt="Lars Marcel Braun"
+alt="Lars Marcel Braun in rehearsal"
 loading="lazy">
-<figcaption>*photo NAME*</figcaption>
+<figcaption>*photo stefan walzl*</figcaption>
 </figure>
 
 </div>
@@ -800,32 +909,14 @@ loading="lazy">
 <ul class="upcoming-list">
 
 <li data-until="2027-06-26">
-<span class="upcoming-title">Rienzi</span>
-<span>Semperoper Dresden</span>
-<span>Regiemitarbeit (Eva-Maria Höckmayr)</span>
-<span>Premiere 26. June 2027</span>
-</li>
-
-<li data-until="2027-06-27">
-<span>TBA</span>
-<span>TBA</span>
-<span>Premiere 27. June 2027</span>
-</li>
-
-<li data-until="2027-09-26">
-<span>TBA</span>
-<span>TBA</span>
-<span>Premiere 26. September 2027</span>
+<span>rienzi</span>
+<span>semperoper dresden</span>
+<span>regiemitarbeit (eva-maria höckmayr)</span>
+<span>premiere 26.6.27</span>
 </li>
 
 <li data-until="2028-01-22">
-<span>TBA</span>
-<span>TBA</span>
-<span>Premiere 22. January 2028</span>
-</li>
-
-<li>
-<span>TBA</span>
+<span>further premieres in 2027 and 2028 to be announced</span>
 </li>
 
 </ul>
@@ -861,24 +952,26 @@ the project is supported by the korea cultural center’s K_on_temporary initiat
 <img class="content-image" src="./websitepics/MS100215.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
 <img class="content-image" src="./websitepics/MS100220.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
 <img class="content-image" src="./websitepics/MS100251.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
-<img class="content-image" src="./websitepics/Screenshot 2025-10-10 at 19.06.30.png" alt="nachhall, press" loading="lazy">
+<div class="content-image quote-slide">
+<blockquote>„„Nachhall“ lieferte im Grazer Mumuth dem musikprotokoll ein starkes Finale. […] Existenzielle Fragen und makabrer Witz wechseln in schneller Folge. Der Wechsel zwischen einer düster-melancholischen, kühl zersprengten Klanglandschaft und liedhaft-ironischen Stücken gelingt packend. Immer wieder schafft „Nachhall“ dadurch prägnante Eindrücke.“</blockquote>
+<cite>— Kronen Zeitung, 7.10.25</cite>
+</div>
 <img class="content-image" src="./websitepics/MS100266.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
 <img class="content-image" src="./websitepics/MS100288.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
 <img class="content-image" src="./websitepics/MS100303.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
-<img class="content-image" src="./websitepics/Screenshot 2025-10-10 at 19.06.36.png" alt="nachhall, press" loading="lazy">
+<div class="content-image quote-slide">
+<blockquote>„Orpheus als Leichenfundortreiniger. Die Oper „Nachhall“ ist ein würdiger Fux-Preisträger. […] Durch den Einsatz bunter Stilelemente, aber auch durch die an eine Orpheus’sche Geisterbahnfahrt erinnernde Handlung, gestaltet sich das umso kurzweiliger.“</blockquote>
+<cite>— Kleine Zeitung, 6.10.25</cite>
+</div>
 <img class="content-image" src="./websitepics/MS100318.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
 <img class="content-image" src="./websitepics/MS100330.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
 <img class="content-image" src="./websitepics/MS100358.jpg" alt="nachhall, steirischer herbst 2025" loading="lazy">
 
-<!-- FIXED: vimeo.com/ID pages refuse to load inside an iframe; the player URL embeds -->
-<iframe
-class="content-image"
-src="https://player.vimeo.com/video/1119743627"
-frameborder="0"
-allow="fullscreen; picture-in-picture"
-allowfullscreen
-loading="lazy">
-</iframe>
+<!-- last slide: opens the full stream on vimeo in a new tab -->
+<a class="content-image video-link"
+href="https://vimeo.com/1119743627?fl=pl&amp;fe=sh"
+target="_blank"
+rel="noopener">watch nachhall on vimeo →</a>
 
 </div>
 
@@ -916,10 +1009,16 @@ w/ sofia savenko, dominika škrabalova, jongwoo hong, gerrit illenberger, johann
 <img class="content-image" src="./websitepics/humanoid_ohp_02256_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
 <img class="content-image" src="./websitepics/humanoid_khp_00934_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
 <img class="content-image" src="./websitepics/humanoid_ohp_03426_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
-<img class="content-image" src="./websitepics/Screenshot 2025-09-08 at 08.43.20.png" alt="humanoid, press" loading="lazy">
+<div class="content-image quote-slide">
+<blockquote>„Die theatralische, schauspielerisch-erarbeitete Inszenierung von Lars Marcel Braun vermittelt eine wertvolle Erkenntnis: nämlich, dass Oper ein lebensfähiger Organismus ist, der offen für thematische Aktualisierungen und in der Lage ist, ein neues, auch junges Publikum anzuziehen. Es ist wohl kein Zufall, dass alle acht Vorstellungen der Premierenreihe im Juni restlos ausverkauft sind.“</blockquote>
+<cite>— Opera Slovakia, 17.6.25</cite>
+</div>
 <img class="content-image" src="./websitepics/humanoid_ohp_05036_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
 <img class="content-image" src="./websitepics/humanoid_ohp_05263_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
-<img class="content-image" src="./websitepics/Screenshot 2025-09-08 at 08.43.25.png" alt="humanoid, press" loading="lazy">
+<div class="content-image quote-slide">
+<blockquote>„In nur einer Stunde entwickelt humanoid eine dystopische Thriller-Spannung. […] Wenn Alma die Freiheit spürt, werden kurz die dunklen Vorhänge des Hauses aufgezogen und der Zuschauerblick weitet sich durch die Fenster von Semper Zwei hinaus – ein famoser Effekt. […] Ein kompakter Genuss, auch für Ältere.“</blockquote>
+<cite>— Dresdner Morgenpost, 17.6.25</cite>
+</div>
 <img class="content-image" src="./websitepics/humanoid_khp_00478_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
 <img class="content-image" src="./websitepics/humanoid_ohp_04242_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
 <img class="content-image" src="./websitepics/humanoid_ohp_04631_FotoSebastianHoppe.jpg" alt="humanoid, Semperoper Dresden" loading="lazy">
@@ -966,9 +1065,15 @@ w/ ana caseiro, ellen rose kelly, felix heuser, johannes wieners, valentino blas
 <img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_005.jpg" alt="Geschichte, Oper Graz" loading="lazy">
 <img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_029.jpg" alt="Geschichte, Oper Graz" loading="lazy">
 <img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_034.jpg" alt="Geschichte, Oper Graz" loading="lazy">
-<img class="content-image" src="./websitepics/Screenshot 2025-09-08 at 08.54.13.png" alt="Geschichte, press" loading="lazy">
+<div class="content-image quote-slide">
+<blockquote>„[…] doch Regisseur Lars Marcel Braun findet eine durchaus ansprechende Umsetzung für diese eigenwillige Familienaufstellung. Die kleine Zelle, in der Witold gefangen scheint, das riesige Familien-Gemälde, aus dem sich die Personen albtraumhaft lösen und ihn bedrängen, funktionieren in ihren Überzeichnungen auch auf der politischen Bühne und bringen die beiden unterschiedlichen musikalischen Welten in Einklang.“</blockquote>
+<cite>— Kronen Zeitung, 27.4.23</cite>
+</div>
 <img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_023.jpg" alt="Geschichte, Oper Graz" loading="lazy">
-<img class="content-image" src="./websitepics/Screenshot 2025-09-08 at 08.54.17.png" alt="Geschichte, press" loading="lazy">
+<div class="content-image quote-slide">
+<blockquote>„Lars Marcel Braun inszeniert all diese Phantasmagorien höchst einfallsreich und präzise.“</blockquote>
+<cite>— Kleine Zeitung, 27.4.23</cite>
+</div>
 <img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_025.jpg" alt="Geschichte, Oper Graz" loading="lazy">
 <img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_012.jpg" alt="Geschichte, Oper Graz" loading="lazy">
 <img class="content-image" src="./websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_027.jpg" alt="Geschichte, Oper Graz" loading="lazy">
@@ -1115,10 +1220,24 @@ Detmolder Schloss Spatzen</div>
 
 <img class="content-image" src="./websitepics/DasSchlauFuchs_HP2_FotoJQ_001.jpg" alt="Das schlaue Füchslein, Landestheater Detmold" loading="lazy">
 <img class="content-image" src="./websitepics/DasSchlauFuchs_FotoJQ_209.jpg" alt="Das schlaue Füchslein, Landestheater Detmold" loading="lazy">
-<img class="content-image" src="./websitepics/fuechslein-reviews-01.png" alt="Das schlaue Füchslein, press" loading="lazy">
+<div class="content-image quote-slide">
+<blockquote>„Kein Zweifel; Braun realisiert szenisch, was Janáčeks Partitur hier im Sinn hat.“</blockquote>
+<cite>— Opernwelt</cite>
+<blockquote>„Eine gelungene Inszenierung, die zum Denken anregt.“</blockquote>
+<cite>— WDR</cite>
+<blockquote>„Die Neuinszenierung von Lars Marcel Braun hat die Herzen des Publikums im Sturm erobert.“</blockquote>
+<cite>— Das Opernglas</cite>
+</div>
 <img class="content-image" src="./websitepics/DasSchlauFuchs_HP2_FotoJQ_226.jpg" alt="Das schlaue Füchslein, Landestheater Detmold" loading="lazy">
 <img class="content-image" src="./websitepics/DasSchlauFuchs_HP2_FotoJQ_182.jpg" alt="Das schlaue Füchslein, Landestheater Detmold" loading="lazy">
-<img class="content-image" src="./websitepics/fuechslein-reviews-02.png" alt="Das schlaue Füchslein, press" loading="lazy">
+<div class="content-image quote-slide">
+<blockquote>„Unangestrengt und musikalisch gedacht – die Inszenierung hört genau auf die Partitur.“</blockquote>
+<cite>— Online Musik Magazin</cite>
+<blockquote>„Eine ruhige, klare Regie, die dem Werk Raum gibt und nichts erzwingt. Sie vertraut auf Stimmungen statt auf Effekte.“</blockquote>
+<cite>— Der Opernfreund</cite>
+<blockquote>„Sanft, liebevoll, voller Mitgefühl. Tosender, minutenlanger Applaus für die Inszenierung von Lars Marcel Braun.“</blockquote>
+<cite>— Lippische Landes-Zeitung</cite>
+</div>
 <img class="content-image" src="./websitepics/DasSchlauFuchs_FotoJQ_283.jpg" alt="Das schlaue Füchslein, Landestheater Detmold" loading="lazy">
 
 </div>
@@ -1155,12 +1274,18 @@ w/ aksel daveyan, penelope kendros, chanhee cho, leilei xie, seungweon lee, arth
 <img class="content-image" src="./websitepics/DSC03137.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
 <img class="content-image" src="./websitepics/DSC02645.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
 <img class="content-image" src="./websitepics/DSC02706.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
-<img class="content-image" src="./websitepics/barbiere-review-nwz.png" alt="Il barbiere di Siviglia, review NWZ" loading="lazy">
+<div class="content-image quote-slide">
+<blockquote>„Spritzig, rasant und voller Witz. Brauns Inszenierung überzeugt durch fliessende, dynamische Übergänge, die den pulsierenden Charakter der Partitur unterstreichen. Stillstand gibt es nicht, ständig ist etwas in Bewegung – dank präziser Personenregie, die ihrerseits viel komisches Potenzial entfaltet. […] Diese Inszenierung macht auf vielen Ebenen einfach nur Freude.“</blockquote>
+<cite>— NWZ</cite>
+</div>
 <img class="content-image" src="./websitepics/DSC02765.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
 <img class="content-image" src="./websitepics/DSC02790.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
 <img class="content-image" src="./websitepics/DSC02873.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
 <img class="content-image" src="./websitepics/DSC03249.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
-<img class="content-image" src="./websitepics/barbiere-review-nmz.png" alt="Il barbiere di Siviglia, review nmz" loading="lazy">
+<div class="content-image quote-slide">
+<blockquote>„Braun verschafft jeder Arie – und gesungen wird makellos und schön –, ohne je ins Rampentheater zu verfallen, ihre charakterisierende Position […] Eine dreistündige, ungemein kurzweilige Aufführung, viel Beifall. In diesem Sinne in jeder Hinsicht bestens zu erleben am Staatstheater Oldenburg.“</blockquote>
+<cite>— nmz</cite>
+</div>
 <img class="content-image" src="./websitepics/DSC03254.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
 <img class="content-image" src="./websitepics/DSC03324.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
 <img class="content-image" src="./websitepics/DSC03410.jpg" alt="Il barbiere di Siviglia, Oldenburgisches Staatstheater" loading="lazy">
@@ -1203,10 +1328,16 @@ w/ adriana bastidas gamboa, giuliana gianfaldoni, dmitry ivanchey, gabriele sago
 
 <img class="content-image" src="./websitepics/tancredi-01.webp" alt="Tancredi, Oper Köln" loading="lazy">
 <img class="content-image" src="./websitepics/tancredi-02.webp" alt="Tancredi, Oper Köln" loading="lazy">
-<img class="content-image" src="./websitepics/tancredi-review-opernfreund.png" alt="Tancredi, review Der Opernfreund" loading="lazy">
+<div class="content-image quote-slide">
+<blockquote>„Diese Produktion erweist Rossinis Tancredi einen großen Dienst. Gewiss entfernt sich diese Lesart weit von der historischen Vorlage. Doch sie tut dies nicht aus bloßer Aktualisierungswut, sondern aus einem ernsthaften Interesse am Werk. Die Inszenierung erzählt die Geschichte stringent, psychologisch nachvollziehbar und mit großer theatralischer Fantasie. Dieser Abend ist eine absolute Empfehlung.“</blockquote>
+<cite>— Der Opernfreund</cite>
+</div>
 <img class="content-image" src="./websitepics/tancredi-03.webp" alt="Tancredi, Oper Köln" loading="lazy">
 <img class="content-image" src="./websitepics/tancredi-04.webp" alt="Tancredi, Oper Köln" loading="lazy">
-<img class="content-image" src="./websitepics/tancredi-review-opernmagazin.png" alt="Tancredi, review Opernmagazin" loading="lazy">
+<div class="content-image quote-slide">
+<blockquote>„Die Tatsache, dass Tancredi eine Frau ist, gibt der Weigerung Amenaides, Orbazzano zu heiraten, eine noch tiefere Bedeutung. Das gibt der Oper einen zeitlos-aktuellen Kick. […] Wer mit Belcanto-Tragödien nicht viel anfangen kann, kommt aufgrund der temporeichen Inszenierung im Stil eines Thrillers im Drogenmilieu trotzdem auf seine Kosten.“</blockquote>
+<cite>— Das Opernmagazin</cite>
+</div>
 <img class="content-image" src="./websitepics/tancredi-05.webp" alt="Tancredi, Oper Köln" loading="lazy">
 
 </div>
@@ -1262,16 +1393,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const contentSections = document.querySelectorAll('.content-section');
     const sidebar = document.querySelector('.sidebar');
     const idleGallery = document.getElementById('idle-gallery');
-    const idleImage = document.getElementById('idle-image');
 
-    const idleImages = [
-        './websitepics/MS100215.jpg',
-        './websitepics/DSC03137.jpg',
-        './websitepics/DasSchlauFuchs_HP2_FotoJQ_001.jpg',
-        './websitepics/humanoid_ohp_02256_FotoSebastianHoppe.jpg',
-        './websitepics/PhotoWerK_OG_Geschichte_HP2_LRes_005.jpg',
-        './websitepics/tancredi-01.webp'
-    ];
 
     let mobileTextOverlay = null;
 
@@ -1325,14 +1447,6 @@ document.addEventListener('DOMContentLoaded', function () {
         item.setAttribute('tabindex', '0');
     });
 
-    if (idleImage && idleImages.length) {
-        const randomIndex = Math.floor(Math.random() * idleImages.length);
-        idleImage.src = idleImages[randomIndex];
-    }
-
-    if (idleGallery) {
-        idleGallery.classList.remove('hidden');
-    }
 
 
     /* MOBILE PROJECT TEXT */
@@ -1474,9 +1588,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             showNavigation();
 
-            if (idleGallery) {
-                idleGallery.classList.remove('hidden');
-            }
 
             setHash(null);
 
@@ -1554,6 +1665,31 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
+    /* NEW: BIO LANGUAGE SWITCH (remembers the choice) */
+
+    const langButtons = document.querySelectorAll('.lang-switch button');
+
+    function setBioLang(lang) {
+        document.querySelectorAll('.bio-lang').forEach(function (block) {
+            block.hidden = block.getAttribute('lang') !== lang;
+        });
+        langButtons.forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+        try { localStorage.setItem('bioLang', lang); } catch (e) {}
+    }
+
+    langButtons.forEach(function (b) {
+        b.addEventListener('click', function () {
+            setBioLang(b.getAttribute('data-lang'));
+        });
+    });
+
+    try {
+        if (localStorage.getItem('bioLang') === 'de') { setBioLang('de'); }
+    } catch (e) {}
+
+
     /* NEW: HOVER PREVIEW (only with a mouse, never on phones) */
 
     const hoverPreview = document.getElementById('hover-preview');
@@ -1581,8 +1717,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         item.addEventListener('mouseenter', function () {
 
+            /* no preview while a project (or any page) is open */
             if (!canHover.matches || isMobile() ||
-                item.classList.contains('active')) {
+                document.querySelector('.content-section.active')) {
                 return;
             }
 
