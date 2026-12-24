@@ -72,6 +72,35 @@ body {
 }
 
 
+/* NEW: very subtle space above and below the block of projects */
+.nav-item:not(.project) + .nav-item.project,
+.nav-item.project + .nav-item:not(.project) {
+    margin-top: 3px; /* gap size */
+}
+
+/* NEW: small black line symbols (dates, email) that match the type */
+.nav-icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.15em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav-symbol {
+    width: max-content;
+}
+
+/* symbols can't be underlined, so a thin line marks hover / open */
+.nav-item.nav-symbol:hover .nav-icon,
+.nav-item.nav-symbol.active .nav-icon,
+.nav-item.nav-symbol:focus-visible .nav-icon {
+    stroke-width: 1.9;
+}
+
 .content-area {
     margin-left: 250px;
     width: calc(100vw - 250px);
@@ -332,12 +361,26 @@ iframe {
     opacity: 1;
 }
 
-.hover-preview img {
-    display: block;
+.hover-stage {
+    position: relative;
     width: 100%;
     max-width: 600px;
     height: 80vh;
+}
+
+/* two stacked pictures that crossfade when moving between projects */
+.hover-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.9s ease; /* crossfade speed: higher = slower */
+}
+
+.hover-layer.shown {
+    opacity: 1;
 }
 
 
@@ -677,7 +720,7 @@ iframe {
 
     /* UPCOMING / EMAIL / INSTAGRAM */
 
-    #upcoming,
+    #dates,
     #email,
     #instagram {
         width: 100%;
@@ -685,7 +728,7 @@ iframe {
         overflow-y: auto;
     }
 
-    #upcoming .content-text,
+    #dates .content-text,
     #email .content-text,
     #instagram .content-text {
         width: 100%;
@@ -799,20 +842,19 @@ iframe {
 <ul class="nav-list">
 
 <li class="nav-item" data-target="lars-marcel-braun">lars marcel braun ✧.*</li>
-<!-- NEW -->
-<li class="nav-item" data-target="upcoming">upcoming</li>
-<li class="nav-item" data-target="nachhall">nachhall</li>
-<li class="nav-item" data-target="il-barbiere">il barbiere di siviglia</li>
-<li class="nav-item" data-target="drache">der drache auf dem silbertablett</li>
-<li class="nav-item" data-target="das-schlaue-füchslein">das schlaue füchslein</li>
-<li class="nav-item" data-target="humanoid">humanoid</li>
-<li class="nav-item" data-target="geschichte">geschichte</li>
-<li class="nav-item" data-target="tancredi">tancredi</li>
-<li class="nav-item" data-target="la-traviata">la traviata</li>
-<li class="nav-item" data-target="you-are-not">you are not what you say i am</li>
-<li class="nav-item" data-target="slagroom">slagroom</li>
+<li class="nav-item project" data-target="nachhall">nachhall</li>
+<li class="nav-item project" data-target="il-barbiere">il barbiere di siviglia</li>
+<li class="nav-item project" data-target="drache">der drache auf dem silbertablett</li>
+<li class="nav-item project" data-target="das-schlaue-füchslein">das schlaue füchslein</li>
+<li class="nav-item project" data-target="humanoid">humanoid</li>
+<li class="nav-item project" data-target="geschichte">geschichte</li>
+<li class="nav-item project" data-target="tancredi">tancredi</li>
+<li class="nav-item project" data-target="la-traviata">la traviata</li>
+<li class="nav-item project" data-target="you-are-not">you are not what you say i am</li>
+<li class="nav-item project" data-target="slagroom">slagroom</li>
+<li class="nav-item" data-target="dates">up next</li>
 <li class="nav-item" data-target="email">email</li>
-<li class="nav-item" data-target="instagram">instagram</li>
+<li class="nav-item nav-symbol" data-target="instagram" aria-label="instagram" title="instagram">@</li>
 
 </ul>
 </nav>
@@ -821,7 +863,10 @@ iframe {
 <main class="content-area">
 
 <div class="hover-preview" id="hover-preview" aria-hidden="true">
-    <img id="hover-preview-image" alt="">
+    <div class="hover-stage">
+        <img class="hover-layer" alt="">
+        <img class="hover-layer" alt="">
+    </div>
 </div>
 
 <!-- start page is empty: pictures only appear when hovering a project -->
@@ -904,10 +949,18 @@ loading="lazy">
      so the list never shows anything out of date.
      To add a show: copy one <li> block. -->
 
-<div class="content-section" id="upcoming">
+<div class="content-section" id="dates">
 
 <div class="content-text">
 <ul class="upcoming-list">
+
+<li data-until="2027-01-28">
+<span>il barbiere di siviglia</span>
+<span>oldenburgisches staatstheater</span>
+<span class="perf" data-until="2026-12-27">27.12.26 · <a class="content-link" href="https://tickets.staatstheater.de/eventim.webshop/webticket/shop?event=20738" target="_blank" rel="noopener">tickets →</a></span>
+<span class="perf" data-until="2027-01-13">13.1.27 · <a class="content-link" href="https://tickets.staatstheater.de/eventim.webshop/webticket/shop?event=20447" target="_blank" rel="noopener">tickets →</a></span>
+<span class="perf" data-until="2027-01-28">28.1.27 · <a class="content-link" href="https://tickets.staatstheater.de/eventim.webshop/webticket/shop?event=20448" target="_blank" rel="noopener">tickets →</a></span>
+</li>
 
 <li data-until="2027-06-26">
 <span>rienzi</span>
@@ -917,7 +970,7 @@ loading="lazy">
 </li>
 
 <li data-until="2028-01-22">
-<span>further premieres in 2027 and 2028 to be announced</span>
+<span>new shows in 2027 and 2028 tba soon</span>
 </li>
 
 </ul>
@@ -1451,6 +1504,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
+        /* single performance dates drop off one by one */
+        document.querySelectorAll('.upcoming-list .perf[data-until]').forEach(function (perf) {
+            if (new Date(perf.getAttribute('data-until') + 'T23:59:59') < today) {
+                perf.remove();
+            }
+        });
+
         const shows = document.querySelectorAll('.upcoming-list li[data-until]');
         const undated = document.querySelectorAll('.upcoming-list li:not([data-until])');
         let visible = 0;
@@ -1731,15 +1791,65 @@ document.addEventListener('DOMContentLoaded', function () {
     } catch (e) {}
 
 
-    /* NEW: HOVER PREVIEW (only with a mouse, never on phones) */
+    /* NEW: HOVER PREVIEW (only with a mouse, never on phones)
+       The preview fades in, then crossfades softly between projects. */
 
     const hoverPreview = document.getElementById('hover-preview');
-    const hoverImage = document.getElementById('hover-preview-image');
+    const layers = hoverPreview
+        ? hoverPreview.querySelectorAll('.hover-layer')
+        : [];
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-    function hidePreview() {
-        if (hoverPreview) {
+    let front = 0;          /* which layer is showing */
+    let wantedSrc = null;   /* the picture the mouse is on now */
+    let hideTimer = null;
+
+    function hidePreview(now) {
+        clearTimeout(hideTimer);
+        wantedSrc = null;
+        const hide = function () {
             hoverPreview.classList.remove('visible');
+        };
+        /* a short pause, so moving to the next name doesn't blink */
+        if (now === true) { hide(); } else { hideTimer = setTimeout(hide, 120); }
+    }
+
+    function showPicture(src) {
+
+        clearTimeout(hideTimer);
+        wantedSrc = src;
+
+        const current = layers[front];
+        const firstShow = !hoverPreview.classList.contains('visible');
+
+        if (firstShow) {
+            /* nothing showing: put the picture straight in, fade the panel */
+            layers.forEach(function (l) { l.classList.remove('shown'); });
+            current.src = src;
+            current.classList.add('shown');
+            hoverPreview.classList.add('visible');
+            return;
+        }
+
+        if (current.getAttribute('src') === src &&
+            current.classList.contains('shown')) {
+            return;
+        }
+
+        /* panel already showing: load into the back layer, then crossfade */
+        const back = layers[1 - front];
+        back.onload = null;
+        const swap = function () {
+            if (wantedSrc !== src) { return; } /* mouse already moved on */
+            back.classList.add('shown');
+            current.classList.remove('shown');
+            front = 1 - front;
+        };
+        if (back.getAttribute('src') === src && back.complete) {
+            swap();
+        } else {
+            back.onload = swap;
+            back.src = src;
         }
     }
 
@@ -1753,7 +1863,7 @@ document.addEventListener('DOMContentLoaded', function () {
             : null;
 
         if (!firstPhoto || !hoverPreview) {
-            return; /* bio, upcoming, email, instagram: no preview */
+            return; /* bio, dates, email, instagram: no preview */
         }
 
         item.addEventListener('mouseenter', function () {
@@ -1764,12 +1874,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            hoverImage.src = firstPhoto.getAttribute('src');
-            hoverPreview.classList.add('visible');
+            showPicture(firstPhoto.getAttribute('src'));
         });
 
         item.addEventListener('mouseleave', hidePreview);
-        item.addEventListener('click', hidePreview);
+        item.addEventListener('click', function () { hidePreview(true); });
     });
 
 
@@ -1777,8 +1886,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (window.location.hash) {
 
-        const wanted =
+        let wanted =
             decodeURIComponent(window.location.hash.slice(1));
+
+        if (wanted === 'upcoming') {
+            wanted = 'dates'; /* old links */
+        }
 
         navItems.forEach(function (item) {
             if (item.getAttribute('data-target') === wanted) {
