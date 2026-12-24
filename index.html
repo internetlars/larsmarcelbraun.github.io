@@ -889,6 +889,98 @@ iframe {
     }
 }
 
+
+/* =========================================================
+   PHOTOS ON "UP NEXT" AND "EMAIL"
+   Desktop: same balanced layout as the projects (photo centred,
+   text in the right column, credit bottom right).
+   Phones: text first, photo below.
+   ========================================================= */
+
+.page-photo {
+    margin: 0;
+}
+
+.page-photo .content-image {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.page-photo .content-image:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.page-photo figcaption {
+    font-style: italic;
+    font-size: 12px;
+}
+
+@media screen and (min-width: 769px) {
+
+    #dates > .content-text,
+    #email > .content-text {
+        position: fixed;
+        top: 22px;
+        right: 20px;
+        width: calc(var(--side) - 20px);
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+        margin: 0;
+        text-align: right;
+        white-space: normal;
+        scrollbar-width: none;
+    }
+
+    #dates > .content-text .upcoming-list li {
+        margin-bottom: 18px;
+    }
+
+    .page-photo {
+        position: fixed;
+        top: var(--pic-top);
+        bottom: var(--pic-bottom);
+        left: calc(var(--side) + var(--gap));
+        right: calc(var(--side) + var(--gap));
+    }
+
+    .page-photo figcaption {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        width: calc(var(--side) - 20px);
+        text-align: right;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    #dates > .content-text,
+    #email > .content-text {
+        white-space: normal;
+    }
+
+    .page-photo {
+        position: relative;
+        width: 100%;
+        height: 50vh;
+        height: 50dvh;
+    }
+
+    .page-photo figcaption {
+        position: absolute;
+        right: 8px;
+        bottom: 6px;
+        font-size: 10px;
+        background: rgba(255,255,255,0.7);
+        padding: 1px 4px;
+    }
+}
+
 </style>
 </head>
 
@@ -974,26 +1066,10 @@ iframe {
 
 <figure class="bio-photo">
 <img class="content-image portrait"
-src="./websitepics/R1-02008-0007.JPG"
-alt="Portrait of Lars Marcel Braun"
-loading="lazy">
-<figcaption>*photo alex de brabant*</figcaption>
-</figure>
-
-<figure class="bio-photo">
-<img class="content-image portrait"
 src="./websitepics/portrait-02.jpg"
 alt="Lars Marcel Braun seated in a rehearsal studio"
 loading="lazy">
 <figcaption>*photo alex de brabant*</figcaption>
-</figure>
-
-<figure class="bio-photo">
-<img class="content-image portrait"
-src="./websitepics/portrait-03.jpg"
-alt="Lars Marcel Braun in rehearsal"
-loading="lazy">
-<figcaption>*photo stefan walzl*</figcaption>
 </figure>
 
 </div>
@@ -1034,6 +1110,11 @@ loading="lazy">
 
 <p class="upcoming-empty" style="white-space:normal">new projects will be announced soon.</p>
 </div>
+
+<figure class="page-photo">
+<img class="content-image" src="./websitepics/portrait-03.jpg" alt="Lars Marcel Braun in rehearsal" loading="lazy">
+<figcaption>*photo stefan walzl*</figcaption>
+</figure>
 
 </div>
 
@@ -1546,6 +1627,11 @@ braun.lars@icloud.com
 </a>
 
 </div>
+
+<figure class="page-photo">
+<img class="content-image" src="./websitepics/R1-02008-0007.JPG" alt="Portrait of Lars Marcel Braun" loading="lazy">
+<figcaption>*photo alex de brabant*</figcaption>
+</figure>
 </div>
 
 
@@ -1855,7 +1941,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /* BIO PARALLAX */
 
     const PARALLAX_STRENGTH = 1;           /* 0 = off, 1 = default, 2 = stronger */
-    const photoSpeeds = [0.05, 0.12, 0.08]; /* each portrait drifts at its own speed */
+    const photoSpeeds = [0.08]; /* how fast the portrait drifts */
     const bioPhotos = document.querySelectorAll('.bio-gallery .bio-photo');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let parallaxQueued = false;
