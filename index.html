@@ -862,6 +862,111 @@ iframe {
     text-decoration: underline;
 }
 
+
+/* =========================================================
+   NEW: BALANCED PROJECT LAYOUT (desktop only)
+   menu left | pictures centred in the window | description right.
+   The description mirrors the menu: same width, same top line,
+   same distance from the edge. The hover picture uses exactly
+   the same box as the gallery, so nothing jumps on click.
+   ========================================================= */
+
+@media screen and (min-width: 769px) {
+
+    :root {
+        --side: 250px;  /* width of the menu column, mirrored on the right */
+        --gap: 40px;    /* space between the side columns and the pictures */
+        --pic-top: 40px;
+        --pic-bottom: 40px;
+    }
+
+    /* description: fixed column on the right, mirroring the menu */
+    .content-with-images > .content-text.sticky,
+    .content-with-images > .content-text.sticky.right-align {
+        position: fixed;
+        top: 22px;              /* same line as the first menu item */
+        right: 20px;            /* same distance as the menu text from the left */
+        width: calc(var(--side) - 20px);
+        max-height: calc(100vh - 44px);
+        overflow-y: auto;
+        margin: 0;
+        text-align: right;
+        scrollbar-width: none;
+    }
+
+    .content-with-images > .content-text.sticky::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* pictures: a box centred in the whole window */
+    .content-with-images > div:not(.content-text) {
+        position: fixed;
+        top: var(--pic-top);
+        bottom: var(--pic-bottom);
+        left: calc(var(--side) + var(--gap));
+        right: calc(var(--side) + var(--gap));
+        display: flex;
+        flex-direction: column;
+    }
+
+    .content-section .image-gallery.with-sticky-text {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: auto;
+        max-width: none;
+        width: 100%;
+        margin: 0;
+    }
+
+    .content-section .image-gallery.with-sticky-text .content-image {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: contain;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .content-section .image-gallery.with-sticky-text .content-image:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* photo credit: bottom of the right column, under the description */
+    .credits.with-sticky-text {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        width: calc(var(--side) - 20px);
+        margin: 0;
+        text-align: right;
+    }
+
+    /* hover picture: exactly the gallery's picture box */
+    .hover-preview {
+        top: var(--pic-top);
+        bottom: var(--pic-bottom);
+        left: calc(var(--side) + var(--gap));
+        right: calc(var(--side) + var(--gap));
+        padding: 0;
+        background: transparent;
+    }
+
+    .hover-stage {
+        max-width: none;
+        width: calc(100% - 6px); /* the gallery's thin scrollbar takes 6px */
+        margin-right: 6px;
+        height: 100%;
+    }
+}
+
+/* narrower windows: tighter gaps so the pictures keep room */
+@media screen and (min-width: 769px) and (max-width: 1100px) {
+    :root {
+        --gap: 20px;
+    }
+}
+
 </style>
 </head>
 
