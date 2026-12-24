@@ -738,6 +738,38 @@ iframe {
     }
 }
 
+/* NEW: BIO PARALLAX (desktop only)
+   Portraits sit in a column right of the text and drift at slightly different
+   speeds while scrolling. Photos stay uncropped, credits move with them. */
+
+@media screen and (min-width: 769px) {
+
+    /* text on the left, photos stacked in a column on the right */
+    #lars-marcel-braun.content-section.active {
+        display: flex;
+        gap: 60px;
+        align-items: flex-start;
+    }
+
+    #lars-marcel-braun > .content-text {
+        flex: 0 1 600px;
+        margin: 0;
+    }
+
+    .bio-gallery {
+        flex: 0 1 420px;
+        margin: 70px 0 0 0; /* starts a little lower than the text */
+        gap: 60px;
+    }
+
+    .bio-gallery .bio-photo {
+        width: 100%;
+        will-change: transform;
+        transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+}
+
+
 /* NEW: BIO LANGUAGE SWITCH */
 
 .bio-text {
@@ -1763,6 +1795,45 @@ document.addEventListener('DOMContentLoaded', function () {
                 openSection(this);
             }
         });
+    });
+
+
+    /* NEW: BIO PARALLAX */
+
+    const PARALLAX_STRENGTH = 1;           /* 0 = off, 1 = default, 2 = stronger */
+    const photoSpeeds = [0.05, 0.12, 0.08]; /* each portrait drifts at its own speed */
+    const bioPhotos = document.querySelectorAll('.bio-gallery .bio-photo');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let parallaxQueued = false;
+
+    function updateParallax() {
+        parallaxQueued = false;
+        const off = isMobile() || reduceMotion.matches || PARALLAX_STRENGTH === 0;
+        bioPhotos.forEach(function (photo, i) {
+            if (off) {
+                photo.style.transform = '';
+                return;
+            }
+            const r = photo.getBoundingClientRect();
+            const fromCentre = (r.top + r.height / 2) - window.innerHeight / 2;
+            const speed = photoSpeeds[i % photoSpeeds.length];
+            const y = -fromCentre * speed * PARALLAX_STRENGTH;
+            photo.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+        });
+    }
+
+    function queueParallax() {
+        if (!parallaxQueued) {
+            parallaxQueued = true;
+            requestAnimationFrame(updateParallax);
+        }
+    }
+
+    /* the menu column stays put and the content area scrolls, so listen to every scroll */
+    document.addEventListener('scroll', queueParallax, { passive: true, capture: true });
+    window.addEventListener('resize', queueParallax);
+    document.querySelectorAll('.nav-item[data-target="lars-marcel-braun"]').forEach(function (item) {
+        item.addEventListener('click', function () { setTimeout(updateParallax, 0); });
     });
 
 
