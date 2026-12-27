@@ -1059,6 +1059,138 @@ img.content-image.img-ready {
     }
 }
 
+
+/* =========================================================
+   PHONE CUES
+   "scroll ↓"  on the first screen of a page that continues below
+   "↑ menu"    under the production details, brings the menu back
+   ========================================================= */
+
+.cue {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+
+    .cue {
+        display: block;
+        position: fixed;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        color: black;
+        font-family: 'Times New Roman', serif;
+        font-size: 14px;
+        font-style: italic;
+        line-height: 20px;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.5s ease, visibility 0s 0.5s;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .cue.visible {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 1.2s var(--fade-curve);
+    }
+
+    .cue:focus-visible {
+        text-decoration: underline;
+        outline: none;
+    }
+
+    .cue-down {
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        padding: 12px 16px;     /* bigger tap area */
+        background: none;
+        z-index: 150;
+    }
+
+    .cue-down.visible {
+        transition-delay: 1.2s; /* the picture comes first, then the hint */
+    }
+
+    .cue-down span {
+        display: block;
+        padding: 0 8px;
+        background: rgba(255,255,255,0.8);
+    }
+
+    .cue-down.visible span {
+        animation: cueDrift 2.8s ease-in-out 2.4s 3;
+    }
+
+    /* no browser frame around a page opened by link, e.g. /#dates */
+    .content-section:focus {
+        outline: none;
+    }
+
+    /* text pages: the words fade to white behind the hint */
+    .cue-down.on-text {
+        left: 0;
+        width: 100%;
+        transform: none;
+        padding: 40px 0 10px 0;
+        background: linear-gradient(rgba(255,255,255,0), white 55%);
+        pointer-events: none;   /* links underneath stay tappable */
+    }
+
+    .cue-down.on-text span {
+        width: 90px;
+        margin: 0 auto;
+        background: none;
+        pointer-events: auto;
+    }
+
+    /* long production details fade out above the "menu" line */
+    .cue-menu::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 100%;
+        width: 100%;
+        height: 24px;
+        background: linear-gradient(rgba(255,255,255,0), white);
+        pointer-events: none;
+    }
+
+    .cue-menu {
+        left: 0;
+        top: calc(50vh - 45px);
+        top: calc(50dvh - 45px);
+        width: 100%;
+        height: 44px;
+        padding: 0;
+        background: white;
+        text-align: center;
+        z-index: 210;
+    }
+
+    /* details never end up behind the "menu" line */
+    .mobile-parallax-text .content-text {
+        padding-bottom: 68px;
+    }
+}
+
+@keyframes cueDrift {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cue,
+    .cue.visible {
+        transition: none;
+    }
+    .cue-down.visible span {
+        animation: none;
+    }
+}
+
 </style>
 </head>
 
@@ -1719,6 +1851,10 @@ loading="lazy">
 </div>
 
 
+<!-- phone cues, see PHONE CUES in the styles -->
+<button type="button" class="cue cue-down" id="cue-down"><span>scroll ↓</span></button>
+<button type="button" class="cue cue-menu" id="cue-menu">↑ menu</button>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -1930,6 +2066,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
             setHash(null);
+            queueCues();
 
             return;
         }
@@ -1985,6 +2122,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
             showNavigation();
         }
+
+        queueCues();
     }
 
 
@@ -2271,6 +2410,89 @@ document.addEventListener('DOMContentLoaded', function () {
 
         item.addEventListener('mouseleave', hidePreview);
 
+    });
+
+
+    /* PHONE CUES: "scroll ↓" and "↑ menu" */
+
+    const cueDown = document.getElementById('cue-down');
+    const cueMenu = document.getElementById('cue-menu');
+    let cuesQueued = false;
+
+    /* the part of the open page that scrolls on phones */
+    function activeScroller() {
+        const section = document.querySelector('.content-section.active');
+        return section &&
+            (section.querySelector('.image-gallery.with-sticky-text') || section);
+    }
+
+    function updateCues() {
+        cuesQueued = false;
+        const box = isMobile() ? activeScroller() : null;
+
+        if (box) {
+            cueDown.classList.toggle('on-text', !box.matches('.image-gallery'));
+        }
+
+        cueDown.classList.toggle('visible', !!box &&
+            box.scrollTop < 20 &&
+            box.scrollHeight - box.clientHeight > 40);
+
+        cueMenu.classList.toggle('visible', !!box &&
+            sidebar.classList.contains('hidden'));
+    }
+
+    function queueCues() {
+        if (!cuesQueued) {
+            cuesQueued = true;
+            requestAnimationFrame(updateCues);
+        }
+    }
+
+    document.addEventListener('scroll', queueCues, { passive: true, capture: true });
+    window.addEventListener('resize', queueCues);
+
+    cueDown.addEventListener('click', function () {
+        const box = activeScroller();
+        if (box) {
+            box.scrollBy({
+                top: box.clientHeight * (box.matches('.image-gallery') ? 1 : 0.8),
+                behavior: reduceMotion.matches ? 'auto' : 'smooth'
+            });
+        }
+    });
+
+    /* back to the first picture and the menu: fades over instead of
+       racing back through every slide */
+    cueMenu.addEventListener('click', function () {
+        const box = activeScroller();
+        if (!box) { return; }
+
+        const back = function () {
+            box.scrollTop = 0;
+            showNavigation();
+            queueCues();
+        };
+
+        if (reduceMotion.matches || !box.animate) {
+            back();
+            return;
+        }
+
+        const out = box.animate(
+            [{ opacity: 1 }, { opacity: 0 }],
+            { duration: 300, easing: 'ease', fill: 'forwards' }
+        );
+        out.onfinish = function () {
+            back();
+            out.cancel();
+            [box, sidebar].forEach(function (el) {
+                el.animate(
+                    [{ opacity: 0 }, { opacity: 1 }],
+                    { duration: 900, easing: 'ease' }
+                );
+            });
+        };
     });
 
 
