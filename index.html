@@ -385,6 +385,11 @@ img.content-image.img-ready {
     opacity: 1;
 }
 
+/* a silent clip takes over from the picture once it is really playing */
+.hover-preview.clip-on img.hover-layer {
+    opacity: 0;
+}
+
 /* while a project opens from its hover picture: the white backing goes,
    so the page fades in underneath and the picture hands over to the first slide */
 .hover-preview.handoff {
@@ -1176,6 +1181,52 @@ img.content-image.img-ready {
     }
 }
 
+/* small phones: the whole menu fits without scrolling */
+@media screen and (max-width: 768px) and (max-height: 657px) {
+    .nav-list {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 100%;
+        padding: 6px 0;
+    }
+    .nav-item {
+        padding-top: 0;
+        padding-bottom: 0;
+        line-height: 18px;
+    }
+}
+
+
+/* PHONE START PHOTO (off unless PHONE_START_PHOTO is set in the script) */
+
+.start-photo {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .start-photo {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        opacity: 0;
+        pointer-events: none;
+    }
+    .start-photo.visible {
+        opacity: 1;
+        transition: opacity var(--open-fade) var(--fade-curve);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .start-photo.visible {
+        transition: none;
+    }
+}
+
 @keyframes cueDrift {
     0%, 100% { transform: translateY(0); }
     50%      { transform: translateY(5px); }
@@ -1467,7 +1518,7 @@ w/ sofia savenko, dominika škrabalova, jongwoo hong, gerrit illenberger, johann
 
 <iframe
 class="content-image"
-src="https://www.youtube.com/embed/HPpQgKOiwak?si=bCGk0XFLG5mZTA5k"
+src="https://www.youtube-nocookie.com/embed/HPpQgKOiwak"
 frameborder="0"
 allowfullscreen
 loading="lazy">
@@ -1685,7 +1736,7 @@ Detmolder Schloss Spatzen</div>
 
 <iframe
 class="content-image"
-src="https://www.youtube.com/embed/ikvMt1AbXwI"
+src="https://www.youtube-nocookie.com/embed/ikvMt1AbXwI"
 title="Das schlaue Füchslein, trailer"
 frameborder="0"
 allow="encrypted-media; picture-in-picture; fullscreen"
@@ -1746,7 +1797,7 @@ w/ aksel daveyan, penelope kendros, chanhee cho, leilei xie, seungweon lee, arth
 
 <iframe
 class="content-image"
-src="https://www.youtube.com/embed/SDKPcSvE0hU"
+src="https://www.youtube-nocookie.com/embed/SDKPcSvE0hU"
 title="Il barbiere di Siviglia, trailer"
 frameborder="0"
 allow="encrypted-media; picture-in-picture; fullscreen"
@@ -1807,7 +1858,7 @@ w/ adriana bastidas gamboa, giuliana gianfaldoni, dmitry ivanchey, gabriele sago
 
 <iframe
 class="content-image"
-src="https://www.youtube.com/embed/Xbr7JOvhIi4"
+src="https://www.youtube-nocookie.com/embed/Xbr7JOvhIi4"
 title="Tancredi, trailer"
 frameborder="0"
 allow="encrypted-media; picture-in-picture; fullscreen"
@@ -1830,7 +1881,9 @@ loading="lazy">
 
 <figure class="page-photo email-photo">
 <img class="content-image" src="./websitepics/R1-02008-0007.JPG" alt="Portrait of Lars Marcel Braun" loading="lazy">
-<a href="mailto:braun.lars@icloud.com" class="photo-email">braun.lars@icloud.com</a>
+<!-- the address is written backwards so spam bots can't collect it;
+     the script turns it around for visitors -->
+<a class="photo-email" id="email-link" data-name="sral.nuarb" data-host="moc.duolci"></a>
 <figcaption>*photo alex de brabant*</figcaption>
 </figure>
 </div>
@@ -2016,13 +2069,34 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* NAVIGATION */
 
+    /* The address bar shows e.g. larsmarcelbraun.com/#humanoid, so a single
+       production can be sent as a link. Opening a page from the menu adds one
+       step to the browser's history, so "back" returns to the menu;
+       moving from page to page doesn't add more steps. */
+
+    let followingHistory = false; /* true while reacting to back / forward */
+
     function setHash(target) {
-        /* address bar shows e.g. larsmarcelbraun.com/#humanoid,
-           so a single production can be sent as a link */
-        const url = target
-            ? '#' + encodeURIComponent(target)
-            : window.location.pathname + window.location.search;
-        history.replaceState(null, '', url);
+
+        if (followingHistory) { return; }
+
+        const fromMenu = !!(history.state && history.state.fromMenu);
+        const plain = window.location.pathname + window.location.search;
+
+        if (!target) {
+            /* closed by tapping its name: same as "back" */
+            if (fromMenu) { history.back(); }
+            else { history.replaceState(null, '', plain); }
+            return;
+        }
+
+        const url = '#' + encodeURIComponent(target);
+
+        if (fromMenu || window.location.hash) {
+            history.replaceState(history.state, '', url);
+        } else {
+            history.pushState({ fromMenu: true }, '', url);
+        }
     }
 
 
@@ -2226,9 +2300,62 @@ document.addEventListener('DOMContentLoaded', function () {
         wantedSrc = null;
         const hide = function () {
             hoverPreview.classList.remove('visible');
+            clearTimeout(clipTimer);
+            clipTimer = setTimeout(stopClip, 2500); /* once faded out */
         };
         /* a short pause, so moving to the next name doesn't blink */
         if (now === true) { hide(); } else { hideTimer = setTimeout(hide, 120); }
+    }
+
+    /* HOVER CLIP (optional): a short silent video instead of the picture.
+       Add data-hover-video="./websitepics/NAME.mp4" to the project's opening
+       line, next to data-hover. The picture shows until the clip is really
+       playing, and stays if the clip can't play, if the visitor
+       reduces motion, or with data saver on. */
+    let clip = null;
+    let clipTimer = null;
+
+    function stopClip() {
+        clearTimeout(clipTimer);
+        hoverPreview.classList.remove('clip-on');
+        if (!clip) { return; }
+        const old = clip;
+        clip = null;
+        old.classList.remove('shown');
+        setTimeout(function () { old.pause(); old.remove(); }, 2500);
+    }
+
+    function revealClip() {
+        /* only while the mouse is still on the project */
+        if (!clip || !wantedSrc || clip.paused || clip.readyState < 3) { return; }
+        clip.classList.add('shown');
+        hoverPreview.classList.add('clip-on', 'visible');
+    }
+
+    function startClip(src) {
+        clearTimeout(clipTimer);
+        if (clip && clip.getAttribute('src') === src) {
+            revealClip(); /* mouse came straight back */
+            return;
+        }
+        stopClip();
+        const conn = navigator.connection;
+        if (!src || reduceMotion.matches || (conn && conn.saveData)) { return; }
+
+        const v = document.createElement('video');
+        v.className = 'hover-layer';
+        v.muted = true;
+        v.loop = true;
+        v.playsInline = true;
+        v.addEventListener('playing', function () {
+            if (clip === v) { revealClip(); }
+        });
+        v.src = src;
+        clip = v;
+        hoverPreview.querySelector('.hover-stage').appendChild(v);
+        void v.offsetWidth; /* so it fades in rather than jumping */
+        const p = v.play();
+        if (p) { p.catch(function () {}); } /* can't play: the picture stays */
     }
 
     /* Opening a project while its hover picture shows: the page fades in
@@ -2270,7 +2397,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const same = first && shown &&
             first.getAttribute('src') === shown.getAttribute('src');
 
-        if (shown && !same) {
+        const hadClip = hoverPreview.classList.contains('clip-on');
+        if (hadClip && shown && !same) {
+            shown.classList.remove('shown'); /* already hidden behind the clip */
+        }
+        stopClip(); /* the clip blends into the first slide */
+
+        if (shown && !same && !hadClip) {
             /* start once the first slide is partly in, so there is no dip */
             handOffTimers.push(setTimeout(function () {
                 shown.classList.remove('shown');
@@ -2406,11 +2539,48 @@ document.addEventListener('DOMContentLoaded', function () {
                otherwise its first photo */
             showPicture(section.getAttribute('data-hover') ||
                         firstPhoto.getAttribute('src'));
+            startClip(section.getAttribute('data-hover-video'));
         });
 
         item.addEventListener('mouseleave', hidePreview);
 
     });
+
+
+    /* EMAIL ADDRESS (kept backwards in the page, see there) */
+
+    (function () {
+        const link = document.getElementById('email-link');
+        const turn = function (t) { return t.split('').reverse().join(''); };
+        const address = turn(link.dataset.name) + '@' + turn(link.dataset.host);
+        link.href = 'mailto:' + address;
+        link.textContent = address;
+    })();
+
+
+    /* PHONE START PHOTO
+       A photo in the empty lower half of the phone start screen.
+       '' = no photo. To switch it on, put a photo between the quotes,
+       e.g. './websitepics/drache-01.jpg' */
+
+    const PHONE_START_PHOTO = '';
+    let startPhoto = null;
+
+    function updateStartPhoto() {
+        if (!PHONE_START_PHOTO || (!startPhoto && !isMobile())) { return; }
+        const idle = !document.querySelector('.content-section.active');
+        if (!startPhoto) {
+            if (!idle) { return; }
+            startPhoto = document.createElement('img');
+            startPhoto.className = 'start-photo';
+            startPhoto.alt = '';
+            startPhoto.onload = queueCues;
+            startPhoto.src = PHONE_START_PHOTO;
+            document.querySelector('.content-area').prepend(startPhoto);
+        }
+        startPhoto.classList.toggle('visible',
+            idle && startPhoto.complete && startPhoto.naturalWidth > 0);
+    }
 
 
     /* PHONE CUES: "scroll ↓" and "↑ menu" */
@@ -2428,6 +2598,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function updateCues() {
         cuesQueued = false;
+        updateStartPhoto();
         const box = isMobile() ? activeScroller() : null;
 
         if (box) {
@@ -2496,23 +2667,40 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 
-    /* open the section named in the link, e.g. /#humanoid */
+    /* open the section named in the link, e.g. /#humanoid,
+       and follow the browser's back and forward buttons */
 
-    if (window.location.hash) {
+    function openFromAddress() {
 
-        let wanted =
-            decodeURIComponent(window.location.hash.slice(1));
+        let wanted = '';
+        try {
+            wanted = decodeURIComponent(window.location.hash.slice(1));
+        } catch (e) {}
 
         if (wanted === 'upcoming') {
             wanted = 'dates'; /* old links */
         }
 
-        navItems.forEach(function (item) {
-            if (item.getAttribute('data-target') === wanted) {
-                openSection(item);
-            }
+        const item = Array.from(navItems).find(function (nav) {
+            return nav.getAttribute('data-target') === wanted;
         });
+
+        followingHistory = true;
+
+        if (!item) {
+            endHandOff();
+            closeAll();
+            showNavigation();
+            queueCues();
+        } else if (!item.classList.contains('active')) {
+            openSection(item);
+        }
+
+        followingHistory = false;
     }
+
+    openFromAddress();
+    window.addEventListener('popstate', openFromAddress);
 
 
     /* DESKTOP / ORIENTATION CHANGE */
